@@ -3,12 +3,31 @@
   "video": "blocksail_bilibili.mp4",
   "title": "这艘船，生来就是要炸掉的｜接舷战 × 纵火船【Blocksail 开发中】",
   "desc_file": "desc.txt",
-  "tags": ["独立游戏", "海战", "帆船", "大航海时代", "纵火船", "接舷战", "体素", "游戏开发", "Blocksail"],
+  "tags": [
+    "独立游戏",
+    "海战",
+    "帆船",
+    "大航海时代",
+    "纵火船",
+    "接舷战",
+    "体素",
+    "游戏开发",
+    "Blocksail"
+  ],
   "zone": 1008,
   "zone_name": "游戏",
   "cover": "cover.png",
   "copyright": "original",
   "ai_declare": true,
   "private": false,
-  "no_reprint": true
+  "no_reprint": true,
+  "result": {
+    "bvid": "BV1Bo2mzaEKW",
+    "url": "https://www.bilibili.com/video/BV1Bo2mzaEKW",
+    "publish_time": "2026-12-31T02:20:28+08:00",
+    "sha256": "e666c383fe41a9ae61e3ea6cdc0eb146eccc438e42bc4f36e9a735c7f172f42b",
+    "state": "开放浏览",
+    "creation_statement": "含AI生成内容",
+    "line": "qn"
+  }
 }

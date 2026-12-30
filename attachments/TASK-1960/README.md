@@ -1,6 +1,9 @@
 # TASK-1960 B 站宣傳影片：接舷戰與縱火船
 
 - `slip_bilibili.json`、`desc.txt`、`cover.png`：投稿用。成片 mp4 不進 git。
+- `slip_youtube.json`、`cover_zh-Hant.png`：YouTube 繁體版。聲音是 B 站版原樣接過來的，畫面只換字幕。
+- 已公開（2026-12-31）：B 站 https://www.bilibili.com/video/BV1Bo2mzaEKW ，YouTube https://youtu.be/a2-Y6bNQnrU
+- 官網：簡介放 https://blocksail.io/zh-cn （B 站）、https://blocksail.io/zh-tw （YouTube）
 - `recorder/`：錄影器。`web/` 疊在 Blocksail 專案上（先找這裡、找不到再讀 `D:/Unity/Blocksail`），沒有改遊戲。
   - 錄一段：`PROF=a python rec.py <段> "sb=<段>&h=1080&fps=60&ss=1.5" 1680` ⇒ `out/<段>/`（mp4 無聲＋f32 原音）
   - 配樂：`rec.py music "sb=boom&music=dutchman,battlecry" 90`
