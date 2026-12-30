@@ -19,14 +19,16 @@ for q in J['music']:
 w=SR//10; env=np.sqrt(np.maximum(0,np.convolve(np.add.reduceat((g**2).mean(0),np.arange(0,N,w))/w,[.25,.5,.25],'same')).repeat(w)[:N]); m*=1/(1+np.clip(env/.18,0,1.5)*.6)
 x=g+m; x*=10**((-15-db(x))/20); lim=.84; a=abs(x); k=lim*.75; x=np.where(a<=k,x,np.sign(x)*(k+(lim-k)*np.tanh((a-k)/(lim-k)))).astype(np.float32)
 print('final rms',round(db(x),1),'peak',round(float(abs(x).max()),2),'per 2s',[round(db(x[:,i:i+2*SR]),1) for i in range(0,N,2*SR)])
-v0=av.open(f'{P}/out/{segs[0]}/{segs[0]}.mp4').streams.video[0]; fps=round(float(v0.average_rate)); o=av.open(OUT,'w',options={'movflags':'+faststart'})
-v=o.add_stream('libx264',rate=fps,options={'crf':'17','preset':'medium','profile':'high'}); v.width,v.height,v.pix_fmt=v0.width,v0.height,'yuv420p'; v.codec_context.color_primaries=1; v.codec_context.color_trc=1; v.codec_context.colorspace=1; v.thread_count=8
-au=o.add_stream('aac',rate=SR); au.bit_rate=256000; au.layout='stereo'; c=0; ai=0
+vs=[av.open(f'{P}/out/{s}/{s}.mp4') for s in segs]; v0=vs[0].streams.video[0]; fps=round(float(v0.average_rate)); assert len({bytes(i.streams.video[0].codec_context.extradata) for i in vs})==1,'各段編碼設定不同'
+o=av.open(OUT,'w',options={'movflags':'+faststart'}); v=o.add_stream_from_template(v0); au=o.add_stream('aac',rate=SR); au.bit_rate=256000; au.layout='stereo'; c=0; ai=0; TB=Fraction(1,90000)
 def audio(upto):
     global ai
     while ai<min(upto,N):
-        y=x[:,ai:ai+1024]; f=av.AudioFrame.from_ndarray(np.ascontiguousarray(y),format='fltp',layout='stereo'); f.sample_rate=SR; f.pts=ai; f.time_base=Fraction(1,SR); [o.mux(p) for p in au.encode(f)]; ai+=1024
-for s in segs:
-    i=av.open(f'{P}/out/{s}/{s}.mp4')
-    for f in i.decode(video=0): h=f.reformat(format='yuv420p'); h.pts=c; h.time_base=Fraction(1,fps); c+=1; [o.mux(p) for p in v.encode(h)]; audio(int(c/fps*SR))
-[o.mux(p) for p in v.encode(None)]; audio(N); [o.mux(p) for p in au.encode(None)]; o.close(); print('frames',c,'sec',round(c/fps,2),'MB',round(os.path.getsize(OUT)/1e6,1))
+        f=av.AudioFrame.from_ndarray(np.ascontiguousarray(x[:,ai:ai+1024]),format='fltp',layout='stereo'); f.sample_rate=SR; f.pts=ai; f.time_base=Fraction(1,SR); [o.mux(p) for p in au.encode(f)]; ai+=1024
+for i in vs:   # 影像不重壓：封包直接接起來
+    n=0
+    for p in i.demux(video=0):
+        if p.size==0: continue
+        k=float(p.pts*p.time_base)*fps; p.stream=v; p.time_base=TB; p.pts=p.dts=int(round((c+round(k))*90000/fps)); p.duration=90000//fps; o.mux(p); n+=1; audio(int((c+n)/fps*SR))
+    c+=n
+audio(N); [o.mux(p) for p in au.encode(None)]; o.close(); print('frames',c,'sec',round(c/fps,2),'MB',round(os.path.getsize(OUT)/1e6,1))
