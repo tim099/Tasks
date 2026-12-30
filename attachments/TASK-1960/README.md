@@ -4,7 +4,12 @@
 - `recorder/`：錄影器。`web/` 疊在 Blocksail 專案上（先找這裡、找不到再讀 `D:/Unity/Blocksail`），沒有改遊戲。
   - 錄一段：`PROF=a python rec.py <段> "sb=<段>&h=1080&fps=60&ss=1.5" 1680` ⇒ `out/<段>/`（mp4 無聲＋f32 原音）
   - 配樂：`rec.py music "sb=boom&music=dutchman,battlecry" 90`
-  - 剪接：`python cut.py <輸出.mp4>`（順序、配樂、各段音量在 `cut.json`）
+  - 遊戲畫面只錄沒有字的乾淨版：`clean.sh <段> <設定檔>`
+- 換語言（不重錄遊戲）：
+  - `lines.json`：每句的時間、簡體／繁體／英文字幕、旁白台詞、各語言聲線；`versions` 定義每個版本用哪個語言當主字幕、第二行、旁白
+  - `python say.py <語言>`：合成旁白（`senate cmd tts` 的 edge 引擎），塞不進那一格會自動加快語速
+  - `python film.py <版本> <輸出.mp4>`：疊字幕、旁白、配樂，順便輸出三種語言的 .srt
+- 影片與音檔不要放進這個資料夾：這裡會自動提交，超過 100 MB 會卡住大家的同步
 - 坑：
   - 遊戲內框藏在別的東西後面時，WebGL 畫布不清深度 ⇒ 海面蓋住船。內框要看得到。
   - 無頭 Chrome 的 AAC 編碼會卡死 ⇒ 送原音出來，用 PyAV 編。
