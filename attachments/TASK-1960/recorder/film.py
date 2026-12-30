@@ -71,6 +71,9 @@ def sound(J,C,ver,segs,marks,N):
             y=np.interp(np.arange(int(len(y)*SR/sr))*sr/SR,np.arange(len(y)),y).astype(np.float32); y*=10**((-15.5-db(y[abs(y)>.01]))/20); at=int((marks[l['seg']]+l['t0']+.08)*SR); y=y[:N-at]; d[:,at:at+len(y)]+=y; cues.append((l['id'],at/SR,(at+len(y))/SR))
     talk=np.clip(env(d,SR//50)/.05,0,1); w=int(SR*.12); c=np.cumsum(np.pad(talk,(w,w),'edge')); talk=((c[2*w:]-c[:-2*w])/(2*w))[:N]; talk=np.clip(talk*1.6,0,1)
     m*=1/(1+np.clip(env(g,SR//10)/.18,0,1.5)*.6); bed=(g*10**(-9*talk/20)+m*10**(-7*talk/20))
+    more=np.zeros(N)                                                                                                # 旁白至少比底高 9 dB：不夠的那幾句底再退（最多 8 dB）
+    for i,a,b in cues: q=slice(int(a*SR),int(b*SR)); more[max(0,q.start-SR//10):q.stop]=np.clip(9-(db(d[:,q])-db(bed[:,q])),0,8)
+    c=np.cumsum(np.pad(more,(w,w),'edge')); bed*=10**(-((c[2*w:]-c[:-2*w])/(2*w))[:N]/20)
     x=bed+d; k0=10**((-15-db(x))/20); x*=k0; lim=.84; a=abs(x); k=lim*.75; x=np.where(a<=k,x,np.sign(x)*(k+(lim-k)*np.tanh((a-k)/(lim-k)))).astype(np.float32)
     for i,a,b in cues: q=slice(int(a*SR),int(b*SR)); print(f'  {i:8}{a:6.2f}–{b:5.2f} 旁白 {db(d[:,q]*k0):6.1f} 底 {db(bed[:,q]*k0):6.1f} 差 {db(d[:,q])-db(bed[:,q]):5.1f}')
     print('音軌',round(db(x),1),'峰值',round(float(abs(x).max()),2)); return x
@@ -80,12 +83,14 @@ def srt(J,ver,marks,out):
         L=[(marks[l['seg']]+l['t0'],marks[l['seg']]+l['t1'],l['text'][lang]) for l in J['lines'] if l['seg'] in marks and l['style'].get('kind')!='logo']
         open(f'{out[:-4]}.{lang}.srt','w',encoding='utf-8').write('\n'.join(f'{i}\n{f(a)} --> {f(b)}\n{t}\n' for i,(a,b,t) in enumerate(L,1)))
 if __name__=='__main__':
-    ver,OUT=sys.argv[1:3]; J=json.load(open(P+'/lines.json',encoding='utf-8')); C=json.load(open(P+'/cut.json',encoding='utf-8')); segs=[s for s in C['segs'] if len(sys.argv)<4 or s in sys.argv[3].split(',')]; t=time.time()
+    ver,OUT=sys.argv[1:3]; J=json.load(open(P+'/lines.json',encoding='utf-8')); C=json.load(open(P+'/cut.json',encoding='utf-8')); only=[a for a in sys.argv[3:] if a[0]!='-']; segs=[s for s in C['segs'] if not only or s in only[0].split(',')]; t=time.time()
     n={}; marks={}; k=0
     for s in segs: c=av.open(f'{P}/out/{s}/{s}.mp4').streams.video[0]; n[s]=c.frames; fps=round(float(c.average_rate)); marks[s]=k/fps; k+=n[s]
-    layer(ver,segs,{s:n[s]/fps for s in segs},fps); print('字幕層',round(time.time()-t,1),'秒'); os.makedirs(f'{P}/film/parts',exist_ok=True)
+    fast='--sound' in sys.argv                                                                                      # --sound：畫面用上次的，只重混聲音
+    if not fast: layer(ver,segs,{s:n[s]/fps for s in segs},fps)
+    print('字幕層',round(time.time()-t,1),'秒'); os.makedirs(f'{P}/film/parts',exist_ok=True)
     with ProcessPoolExecutor(3) as ex:
-        F=ex.map(seg_job,[(ver,s,f'{P}/film/parts/{ver}_{s}.mp4') for s in segs]); x=sound(J,C,ver,segs,marks,round(k/fps*SR))
+        F=ex.map(seg_job,[(ver,s,f'{P}/film/parts/{ver}_{s}.mp4') for s in segs]) if not fast else (); x=sound(J,C,ver,segs,marks,round(k/fps*SR))
         for s,c,h in F: assert c==n[s],(s,c,n[s]); print(s,c,'格，有字',h)
     I=[av.open(f'{P}/film/parts/{ver}_{s}.mp4') for s in segs]; assert len({bytes(i.streams.video[0].codec_context.extradata) for i in I})==1
     o=av.open(OUT,'w',options={'movflags':'+faststart'}); v=o.add_stream_from_template(I[0].streams.video[0]); au=o.add_stream('aac',rate=SR); au.bit_rate=256000; au.layout='stereo'; c=0; ai=0; N=x.shape[1]; TB=Fraction(1,90000)
