@@ -1,0 +1,34 @@
+import sys,os,threading,time
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from urllib.parse import unquote,urlparse,parse_qs
+from playwright.sync_api import sync_playwright
+P=os.path.dirname(os.path.abspath(__file__)); MAIN='D:/Unity/Blocksail'; NAME=sys.argv[1]; QS=sys.argv[2]; LIM=float(sys.argv[3]) if len(sys.argv)>3 else 600
+OUT=f'{P}/out/{NAME}'; os.makedirs(OUT,exist_ok=True); [os.remove(f'{OUT}/{f}') for f in os.listdir(OUT) if f.endswith('.jpg')]
+done=threading.Event(); t0=time.time(); LOG=open(f'{OUT}/log.txt','w',encoding='utf-8')
+def log(*a): s=' '.join(str(x) for x in (round(time.time()-t0,1),)+a); print(s,flush=True); LOG.write(s+'\n'); LOG.flush()
+class H(SimpleHTTPRequestHandler):
+    protocol_version='HTTP/1.1'
+    def translate_path(self,p):
+        r=unquote(p.split('?')[0].split('#')[0]).lstrip('/'); a=os.path.join(P,'web',r); return a if os.path.isfile(a) else os.path.join(MAIN,r)
+    def log_message(self,*a): pass
+    def do_POST(self):
+        u=urlparse(self.path); b=self.rfile.read(int(self.headers.get('Content-Length') or 0))
+        if u.path=='/log': log(b.decode('utf-8','replace'))
+        elif u.path=='/snap': open(f"{OUT}/{float(parse_qs(u.query)['t'][0]):05.1f}.jpg",'wb').write(b)
+        elif u.path=='/music': open(f"{P}/out/music_{parse_qs(u.query)['id'][0]}.f32",'wb').write(b); log('music',len(b))
+        elif u.path=='/pcm': open(f'{OUT}/{NAME}.f32','wb').write(b); log('pcm',len(b))
+        elif u.path=='/video': open(f'{OUT}/{NAME}.mp4','wb').write(b); log('video',len(b))
+        elif u.path=='/done': done.set()
+        self.send_response(200); self.send_header('Content-Length','0'); self.end_headers()
+class T(ThreadingHTTPServer): request_queue_size=256; daemon_threads=True; allow_reuse_address=False
+srv=T(('127.0.0.1',0),H); port=srv.server_port; threading.Thread(target=srv.serve_forever,daemon=True).start()
+with sync_playwright() as p:
+    prof=f'{P}/profile'
+    b=p.chromium.launch_persistent_context(f'{P}/prof_'+(os.environ.get('PROF') or 'a'),channel='chrome',viewport={'width':1920,'height':1080},args=['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required','--disable-background-timer-throttling','--disable-renderer-backgrounding'])
+    pg=b.new_page(); pg.on('pageerror',lambda e:log('PERR',str(e)[:300])); pg.on('console',lambda m:log('CON',m.text[:200]) if m.type=='error' and '404' not in m.text else None)
+    pg.goto(f'http://127.0.0.1:{port}/promo.html?{QS}',wait_until='commit')
+    while not done.is_set() and time.time()-t0<LIM: pg.wait_for_timeout(200)
+    log('END' if done.is_set() else 'TIMEOUT')
+    try: b.close()
+    except Exception: pass
+os._exit(0)

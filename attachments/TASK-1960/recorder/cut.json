@@ -1,0 +1,54 @@
+{
+ "segs": [
+  "boom",
+  "title",
+  "melee",
+  "fire",
+  "end"
+ ],
+ "music": [
+  {
+   "id": "dutchman",
+   "seg": "title",
+   "at": -1.0,
+   "len": 6.6,
+   "db": -19,
+   "fin": 0.3,
+   "fout": 0.8
+  },
+  {
+   "id": "battlecry",
+   "seg": "melee",
+   "at": 0,
+   "len": 24.5,
+   "db": -20,
+   "fin": 0.4,
+   "fout": 1.2
+  },
+  {
+   "id": "dutchman",
+   "seg": "fire",
+   "at": 0.3,
+   "len": 19.0,
+   "db": -21,
+   "fin": 0.8,
+   "fout": 0.4,
+   "from": 6
+  },
+  {
+   "id": "battlecry",
+   "seg": "fire",
+   "at": 25.5,
+   "len": 9.5,
+   "db": -19,
+   "fin": 0.8,
+   "fout": 2.0,
+   "from": 24
+  }
+ ],
+ "gain": {
+  "melee": -6.5,
+  "boom": 1.5,
+  "title": -3
+ }
+}
