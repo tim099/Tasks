@@ -197,7 +197,7 @@
     if (!under) ex();
     g.setTransform(1, 0, 0, 1, 0, 0);
   };
-  O.KIND = KIND;
+  O.KIND = KIND; O.setZH = function (f) { ZH = f; };
 
   G.TrailerOverlay = O;
 })(this);

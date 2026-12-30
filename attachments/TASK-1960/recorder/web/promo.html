@@ -5,6 +5,7 @@
 <script>
 (async function(){
   var E=Trailer,Q=new URLSearchParams(location.search),SB=PromoScenes[Q.get('sb')],post=(p,b)=>fetch(p,{method:'POST',body:b}).catch(()=>{});
+  if(Q.get('clean'))SB.texts=SB.texts.filter(t=>t.kind!=='cap'&&t.kind!=='logo');
   E.mount(document.getElementById('stage'));E.setStoryboard(SB);E.onStatus=m=>post('/log',m);
   if(Q.get('music')){var ids=Q.get('music').split(',');SB.music=ids.map(i=>({id:i,at:0,len:60,rvol:.55,sec:70}));E.sb=SB;try{await E.prepMusic();for(var id of ids){var b=E.music[id].buf,o=new Float32Array(b.length*2);o.set(b.getChannelData(0),0);o.set(b.getChannelData(b.numberOfChannels>1?1:0),b.length);await post('/music?id='+id,o);}}catch(e){await post('/log','ERR '+(e.stack||e))}await post('/done','');return}
   if(Q.get('lab')){document.getElementById('stage').style.transform='scale('+innerWidth/1920+')';document.getElementById('stage').style.transformOrigin='0 0';var s=E.src[Q.get('src')||Object.keys(E.src)[0]];s.load().then(()=>{s.el.style.opacity=1;s.el.style.zIndex=5;TrailerAudio.gain(s.w,0,0);window.__s=s},e=>window.__err=String(e&&e.stack||e));return}
@@ -12,7 +13,7 @@
     if(!Q.get('nomusic')&&SB.music.length){await E.prepMusic();}
     var H=+Q.get('h')||1080,fps=+Q.get('fps')||60,every=Math.round(fps*(+Q.get('snap')||0.5)),told=0,W=Math.round(H*16/9),small=new OffscreenCanvas(960,540),chain=Promise.resolve();
     var from=+Q.get('from')||0,to=+Q.get('to')||E.dur,last=-1;
-    var blob=await E.record({W,H,fps,from,to,ss:+Q.get('ss')||1.5,settle:1500,onFrame:function(k,n,i){var q=Math.floor(k/every);if(q!==last){last=q;small.getContext('2d').drawImage(i.preview,0,0,960,540);var t=i.t.toFixed(1);chain=chain.then(()=>small.convertToBlob({type:'image/jpeg',quality:.85})).then(b=>post('/snap?t='+t,b));}
+    var blob=await E.record({W,H,fps,from,to,ss:+Q.get('ss')||1.5,bitrate:+Q.get('mbps')*1e6||0,settle:1500,onFrame:function(k,n,i){var q=Math.floor(k/every);if(q!==last){last=q;small.getContext('2d').drawImage(i.preview,0,0,960,540);var t=i.t.toFixed(1);chain=chain.then(()=>small.convertToBlob({type:'image/jpeg',quality:.85})).then(b=>post('/snap?t='+t,b));}
       if(performance.now()-told>10000){told=performance.now();post('/log','格 '+k+'/'+n+' '+(k/i.sec).toFixed(1)+'/s');}}});
     await chain;await post('/log','failed '+(blob.failed||[]).join('|'));var pc=E.pcm,ab=new Float32Array(pc[0].length*2);ab.set(pc[0],0);ab.set(pc[1],pc[0].length);await post('/pcm',ab);await post('/video',blob);
   }catch(e){await post('/log','ERR '+(e&&e.stack||e));}

@@ -1,0 +1,259 @@
+{
+ "voices": {
+  "zh-Hans": {
+   "engine": "edge",
+   "voice": "Claude大小姐"
+  },
+  "zh-Hant": {
+   "engine": "edge",
+   "voice": "Claude大小姐"
+  },
+  "en": {
+   "engine": "edge",
+   "voice": "en-US-AvaMultilingualNeural"
+  }
+ },
+ "versions": {
+  "bilibili": {
+   "main": "zh-Hans",
+   "say": "zh-Hans"
+  },
+  "youtube-zh": {
+   "main": "zh-Hant",
+   "sub": "en",
+   "say": "zh-Hant"
+  },
+  "youtube-en": {
+   "main": "en",
+   "say": "en"
+  }
+ },
+ "lines": [
+  {
+   "id": "boom1",
+   "seg": "boom",
+   "t0": 0.15,
+   "t1": 2.9,
+   "style": {
+    "size": 68
+   },
+   "text": {
+    "zh-Hans": "这艘船，生来就是要炸掉的。",
+    "zh-Hant": "這艘船，生來就是要炸掉的。",
+    "en": "This ship was built to blow up."
+   }
+  },
+  {
+   "id": "title",
+   "seg": "title",
+   "t0": 0.6,
+   "t1": 5.5,
+   "style": {
+    "kind": "logo"
+   },
+   "text": {
+    "zh-Hans": "接舷战 × 纵火船",
+    "zh-Hant": "接舷戰 × 縱火船",
+    "en": "Boarding × Fireships"
+   },
+   "say": {
+    "zh-Hans": "Blocksail。接舷战，与纵火船。",
+    "zh-Hant": "Blocksail。接舷戰，與縱火船。",
+    "en": "Blocksail. Boarding, and fireships."
+   }
+  },
+  {
+   "id": "melee1",
+   "seg": "melee",
+   "t0": 0.35,
+   "t1": 3.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "靠上去，抛出钩索。",
+    "zh-Hant": "靠上去，拋出鉤索。",
+    "en": "Close in. Throw the hooks."
+   }
+  },
+  {
+   "id": "melee2",
+   "seg": "melee",
+   "t0": 3.8,
+   "t1": 6.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "绳子一收紧，谁也别想跑。",
+    "zh-Hant": "繩子一收緊，誰也別想跑。",
+    "en": "Once the ropes go tight, nobody leaves."
+   }
+  },
+  {
+   "id": "melee3",
+   "seg": "melee",
+   "t0": 7.0,
+   "t1": 10.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "水手翻过船舷，杀上敌舰甲板。",
+    "zh-Hant": "水手翻過船舷，殺上敵艦甲板。",
+    "en": "Sailors climb the rail and storm the enemy deck."
+   }
+  },
+  {
+   "id": "melee4",
+   "seg": "melee",
+   "t0": 11.0,
+   "t1": 14.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "炮手也好，水手也好，全都拿起武器。",
+    "zh-Hant": "砲手也好，水手也好，全都拿起武器。",
+    "en": "Gunners, sailors, everyone takes up arms."
+   }
+  },
+  {
+   "id": "melee5",
+   "seg": "melee",
+   "t0": 14.8,
+   "t1": 18.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "不是数字对拼哦，是一个一个地打。",
+    "zh-Hant": "不是數字對拼哦，是一個一個地打。",
+    "en": "No dice rolls. They fight man by man."
+   }
+  },
+  {
+   "id": "melee6",
+   "seg": "melee",
+   "t0": 18.75,
+   "t1": 21.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "小心，敌舰也会来勾你。",
+    "zh-Hant": "小心，敵艦也會來勾你。",
+    "en": "Careful: the enemy can hook you, too."
+   }
+  },
+  {
+   "id": "melee7",
+   "seg": "melee",
+   "t0": 21.75,
+   "t1": 24.4,
+   "style": {},
+   "text": {
+    "zh-Hans": "打到一方认输，才算完。",
+    "zh-Hant": "打到一方認輸，才算完。",
+    "en": "It ends when one side gives in."
+   }
+  },
+  {
+   "id": "fire1",
+   "seg": "fire",
+   "t0": 0.5,
+   "t1": 4.4,
+   "style": {},
+   "text": {
+    "zh-Hans": "换成纵火船，勾住之后，还有第二个选择。",
+    "zh-Hant": "換成縱火船，勾住之後，還有第二個選擇。",
+    "en": "With a fireship, there is a second choice."
+   }
+  },
+  {
+   "id": "fire2",
+   "seg": "fire",
+   "t0": 4.6,
+   "t1": 6.6,
+   "style": {
+    "size": 84
+   },
+   "text": {
+    "zh-Hans": "点火！",
+    "zh-Hant": "點火！",
+    "en": "Light it!"
+   }
+  },
+  {
+   "id": "fire3",
+   "seg": "fire",
+   "t0": 8.6,
+   "t1": 12.2,
+   "style": {},
+   "text": {
+    "zh-Hans": "全员弃船！跳进海里，找小艇！",
+    "zh-Hant": "全員棄船！跳進海裡，找小艇！",
+    "en": "Abandon ship! Jump, and find a boat!"
+   }
+  },
+  {
+   "id": "fire4",
+   "seg": "fire",
+   "t0": 12.4,
+   "t1": 15.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "火会顺着船舷，烧到对面去。",
+    "zh-Hant": "火會順著船舷，燒到對面去。",
+    "en": "The fire creeps across to the other ship."
+   }
+  },
+  {
+   "id": "fire5",
+   "seg": "fire",
+   "t0": 15.95,
+   "t1": 18.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "最后，烧到火药桶……",
+    "zh-Hant": "最後，燒到火藥桶……",
+    "en": "And then it reaches the powder."
+   }
+  },
+  {
+   "id": "fire6",
+   "seg": "fire",
+   "t0": 25.2,
+   "t1": 28.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "哼，炸完了，火还留在敌舰上呢。",
+    "zh-Hant": "哼，炸完了，火還留在敵艦上呢。",
+    "en": "Hmph. And the enemy is still burning."
+   }
+  },
+  {
+   "id": "endlogo",
+   "seg": "end",
+   "t0": 0.3,
+   "t1": 6.0,
+   "style": {
+    "kind": "logo"
+   },
+   "text": {
+    "zh-Hans": "造船 · 海战 · 贸易 · 探险",
+    "zh-Hant": "造船 · 海戰 · 貿易 · 探險",
+    "en": "Shipbuilding · Battle · Trade · Exploration"
+   },
+   "say": {}
+  },
+  {
+   "id": "end1",
+   "seg": "end",
+   "t0": 1.2,
+   "t1": 5.4,
+   "style": {
+    "size": 44,
+    "y": 760
+   },
+   "text": {
+    "zh-Hans": "游戏开发中，想看哪艘船？评论区告诉我们",
+    "zh-Hant": "遊戲開發中，想看哪艘船？留言告訴我們",
+    "en": "In development. Which ship should we show next?"
+   },
+   "say": {
+    "zh-Hans": "想看哪艘船？在评论区，告诉本小姐。",
+    "zh-Hant": "想看哪艘船？在留言區，告訴本小姐。",
+    "en": "Which ship should we show next? Tell me in the comments."
+   }
+  }
+ ]
+}

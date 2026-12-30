@@ -1,0 +1,2 @@
+# clean.sh <段> <設定檔>：1080p60 沒有字的正片（字幕、片名、旁白剪接時才疊）
+cd C:/Users/Tim/AppData/Local/Temp/claude/s/609293998760/scratchpad/promo; mkdir -p burned/$1; mv out/$1/$1.mp4 out/$1/$1.f32 burned/$1/ 2>/dev/null; rm -f out/$1/*.jpg out/$1/log.txt; PROF=$2 timeout 1700 python -X utf8 rec.py $1 "sb=$1&clean=1&h=1080&fps=60&ss=1.5&mbps=40&snap=0.5&nomusic=1" 1680 > /dev/null 2>&1; echo fin >> out/$1/log.txt; python sheet.py $1 5

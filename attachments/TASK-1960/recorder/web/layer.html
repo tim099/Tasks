@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>layer</title><script src="trailer/overlay.js"></script>
+<script>
+// 只畫字的那一層：lines.json ＋ 版本 ⇒ 每段每格一張透明 PNG（畫面不動的格子不重送）
+(async function(){
+  var Q=new URLSearchParams(location.search),post=(p,b)=>fetch(p,{method:'POST',body:b}),J=await (await fetch('/lines.json')).json(),V=J.versions[Q.get('v')],fps=+Q.get('fps')||60,H=+Q.get('h')||1080,W=H*16/9;
+  await Promise.all(['500 60px "Noto Serif SC"','600 60px "Noto Serif SC"','500 60px "Noto Serif TC"','600 60px "Noto Serif TC"'].map(f=>document.fonts.load(f,'船船')));
+  if(V.main==='zh-Hant')TrailerOverlay.setZH('"Noto Serif TC", serif');
+  try{
+    for(var seg of Q.get('segs').split(',')){
+      var c=new OffscreenCanvas(W,H),g=c.getContext('2d'),T=J.lines.filter(l=>l.seg===seg).map(l=>{var logo=l.style.kind==='logo',e=Object.assign({kind:'cap',t0:l.t0,t1:l.t1,fi:.2,fo:.25,size:60,y:V.sub?900:940,esize:34},logo?{fi:.5,fo:.5,bg:seg==='end'?.45:.3,y:seg==='end'?430:470,size:seg==='end'?140:150}:{},l.style);e.zh=l.text[V.main];if(V.sub)e.en=l.text[V.sub];return e});
+      var n=Math.round(+Q.get('dur_'+seg)*fps),q=[];
+      for(var k=0;k<n;k++){
+        var t=k/fps,on=T.filter(e=>t>=e.t0&&t<=e.t1); if(!on.length)continue;
+        var still=on.every(e=>e.kind==='cap'&&t-e.t0>1.1&&e.t1-t>e.fo+1/fps);
+        if(still&&q.still){await post('/same?seg='+seg+'&k='+k,'');continue}
+        TrailerOverlay.draw(g,T,t,W,H); q.still=still;
+        q.push(c.convertToBlob({type:'image/png'}).then(((k)=>b=>post('/layer?seg='+seg+'&k='+k,b))(k)));
+        if(q.length>=8){await Promise.all(q.splice(0))}
+      }
+      await Promise.all(q); await post('/log',seg+' 字幕層 '+n+' 格');
+    }
+  }catch(e){await post('/log','ERR '+(e.stack||e))}
+  await post('/done','');
+})();
+</script>
