@@ -57,8 +57,8 @@
     g.font = '500 ' + (e.size || 50) + 'px ' + ZH; g.fillStyle = INK; g.globalAlpha = a;
     spaced(g, e.zh, x, y + rise, (e.size || 50) * 0.12);
     if (e.en) {
-      g.font = 'italic ' + (e.esize || 25) + 'px ' + EN; g.fillStyle = GOLD2; g.globalAlpha = a * 0.92 * ease((u - 0.25) / 0.8);
-      spaced(g, e.en, x, y + 46 + rise * 0.6, 1.5);
+      g.font = 'italic ' + (e.esize || 25) + 'px ' + EN; g.fillStyle = INK; g.globalAlpha = a * ease((u - 0.15) / 0.5); g.shadowColor = '#000'; g.shadowBlur = 6; for (var n = 0; n < 3; n++)
+      spaced(g, e.en, x, y + (e.esize || 25) * 1.45 + rise * 0.6, 1.5);
     }
     g.restore();
   };
@@ -121,7 +121,7 @@
     var lw = (w / 2) * eout((u - 0.5) / 1.2); g.fillRect(-lw, sz * 0.62, lw * 2, 2);
     g.font = '600 ' + Math.round(sz * 0.36) + 'px ' + ZH; g.fillStyle = INK; g.globalAlpha = k * ease((u - 0.7) / 1.0);
     if (e.zh) spaced(g, e.zh, 0, sz * 1.06, sz * 0.07);
-    if (e.en) { g.font = 'italic ' + Math.round(sz * 0.17) + 'px ' + EN; g.fillStyle = GOLD2; g.globalAlpha = k * ease((u - 1.3) / 1.0); spaced(g, e.en, 0, sz * 1.36, 4); }
+    if (e.en) { g.font = 'italic ' + Math.round(sz * 0.22) + 'px ' + EN; g.fillStyle = GOLD2; g.globalAlpha = k * ease((u - 1.3) / 1.0); spaced(g, e.en, 0, sz * 1.42, 4); }
     g.restore();
   };
   /** 片尾：標題縮小、一行三個動詞、資料來源 */

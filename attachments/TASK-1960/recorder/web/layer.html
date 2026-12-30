@@ -7,7 +7,7 @@
   if(V.main==='zh-Hant')TrailerOverlay.setZH('"Noto Serif TC", serif');
   try{
     for(var seg of Q.get('segs').split(',')){
-      var c=new OffscreenCanvas(W,H),g=c.getContext('2d'),T=J.lines.filter(l=>l.seg===seg).map(l=>{var logo=l.style.kind==='logo',e=Object.assign({kind:'cap',t0:l.t0,t1:l.t1,fi:.2,fo:.25,size:60,y:V.sub?900:940,esize:34},logo?{fi:.5,fo:.5,bg:seg==='end'?.45:.3,y:seg==='end'?430:470,size:seg==='end'?140:150}:{},l.style);e.zh=l.text[V.main];if(V.sub)e.en=l.text[V.sub];return e});
+      var c=new OffscreenCanvas(W,H),g=c.getContext('2d'),T=J.lines.filter(l=>l.seg===seg).map(l=>{var logo=l.style.kind==='logo',e=Object.assign({kind:'cap',t0:l.t0,t1:l.t1,fi:.2,fo:.25,size:60,y:V.sub?890:940,esize:42},logo?{fi:.5,fo:.5,bg:seg==='end'?.45:.3,y:seg==='end'?430:470,size:seg==='end'?140:150}:{},l.style);e.zh=l.text[V.main];if(V.sub)e.en=l.text[V.sub];return e});
       var n=Math.round(+Q.get('dur_'+seg)*fps),q=[];
       for(var k=0;k<n;k++){
         var t=k/fps,on=T.filter(e=>t>=e.t0&&t<=e.t1); if(!on.length)continue;
