@@ -32,7 +32,7 @@
         s.hold = function (id, o) { V.ai.set(id, Object.assign({ helm: false, fire: false, board: false }, o)); V.order(id, 0, 0); };
         s.speed = function (k) { B.magShot.scale = k; };             // 0 停住、1 平常、0.4 慢動作
         s.wait = E.sleep;
-        s.ready = function () { return s.until(function () { var P = s.w.performance; return ['globe-water-ready', 'globe-detail-ready'].every(function (n) { return P.getEntriesByName(n).length > 0; }); }, 240000, '海面材質'); }; s.until = E.until;
+        s.ready = function () { return s.until(function () { var P = s.w.performance; return ['globe-water-ready', 'globe-detail-ready'].every(function (n) { return P.getEntriesByName(n).length > 0; }); }, 600000, '海面材質'); }; s.until = E.until;
         var Sc = B.scenario, c0 = Sc.constrain;
         Sc.constrain = function (cam) { var v = s.cam; if (!v) return c0.apply(this, arguments);
           var d = [v.at[0] - v.eye[0], v.at[1] - v.eye[1], v.at[2] - v.eye[2]], n = Math.hypot(d[0], d[1], d[2]) || 1, q = s.ll(v.at);

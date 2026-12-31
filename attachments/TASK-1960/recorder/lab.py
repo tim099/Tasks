@@ -9,7 +9,7 @@ def log(*a): s=' '.join(str(x) for x in (round(time.time()-t0,1),)+a); print(s,f
 class H(SimpleHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def translate_path(self,p):
-        r=unquote(p.split('?')[0].split('#')[0]).lstrip('/'); a=os.path.join(P,'web',r); return a if os.path.isfile(a) else os.path.join(MAIN,r)
+        r=unquote(p.split('?')[0].split('#')[0]).lstrip('/'); a=os.path.join(P,'web',r); w=os.path.join('D:/Unity/Blocksail-wt/kiara-fireship-boats',r); return a if os.path.isfile(a) else w if os.path.isfile(w) else os.path.join(MAIN,r)
     def log_message(self,*a): pass
     def do_POST(self):
         u=urlparse(self.path); b=self.rfile.read(int(self.headers.get('Content-Length') or 0))
@@ -22,10 +22,10 @@ class T(ThreadingHTTPServer): request_queue_size=256; daemon_threads=True; allow
 srv=T(('127.0.0.1',0),H); port=srv.server_port; threading.Thread(target=srv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
     prof=f'{P}/profile'
-    b=p.chromium.launch(channel='chrome',args=['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required','--disable-background-timer-throttling','--disable-renderer-backgrounding'])
-    pg=b.new_page(viewport={'width':1280,'height':720}); pg.on('pageerror',lambda e:log('PERR',str(e)[:300])); pg.on('console',lambda m:log('CON',m.text[:200]) if m.type=='error' and '404' not in m.text else None)
+    b=p.chromium.launch_persistent_context(f'{P}/prof_'+(os.environ.get('PROF') or NAME),viewport={'width':1280,'height':720},channel='chrome',args=['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required','--disable-background-timer-throttling','--disable-renderer-backgrounding'])
+    pg=b.new_page(); pg.on('pageerror',lambda e:log('PERR',str(e)[:300])); pg.on('console',lambda m:log('CON',m.text[:200]) if m.type=='error' and '404' not in m.text else None)
     pg.goto(f'http://127.0.0.1:{port}/promo.html?lab=1&{QS}',wait_until='commit'); L=f'{P}/lab/{NAME}'; os.makedirs(L,exist_ok=True); [os.remove(f'{L}/{f}') for f in os.listdir(L)]
-    pg.wait_for_function('()=>window.__s||window.__err',timeout=170000); log('READY',pg.evaluate('()=>window.__err||window.__s.info()')); open(f'{L}/ready','w').close()
+    pg.wait_for_function('()=>window.__s||window.__err',timeout=170000); log('READY',pg.evaluate('()=>window.__err||window.__s.info()')); log('SEA',pg.evaluate('async()=>{if(window.__s.ready)await window.__s.ready();return Math.round(performance.now()/1000)}')); open(f'{L}/ready','w').close()
     while time.time()-t0<LIM and not os.path.exists(f'{L}/quit'):
         for f in sorted(os.listdir(L)):
             if not f.endswith('.js'): continue
