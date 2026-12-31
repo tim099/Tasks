@@ -21,5 +21,12 @@
   "made_for_kids": false,
   "synthetic_media": true,
   "language": "zh-Hant",
-  "thumbnail": "D:/Unity/Valhalla/Tasks/attachments/TASK-1968/cover_zh-Hant.png"
+  "thumbnail": "D:/Unity/Valhalla/Tasks/attachments/TASK-1968/cover_zh-Hant.png",
+  "result": {
+    "video_id": "g03hylrx49w",
+    "url": "https://youtu.be/g03hylrx49w",
+    "privacy": "public",
+    "sha256": "c065ee183d5a258d42a91ae016942b44e240ecc425077b0007d3c5b18a3222de",
+    "uploaded": "2026-12-31"
+  }
 }

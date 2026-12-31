@@ -20,5 +20,14 @@
   "copyright": "original",
   "ai_declare": true,
   "private": false,
-  "no_reprint": true
+  "no_reprint": true,
+  "result": {
+    "bvid": "BV1h92DzwEGG",
+    "url": "https://www.bilibili.com/video/BV1h92DzwEGG",
+    "publish_time": "2026-12-31T10:57:59+08:00",
+    "sha256": "a6f05df8a9c1b8eb43cc0b2de118970097ddd9cbc22438723b75d05f69929d77",
+    "state": "投稿後讀回：审核中",
+    "creation_statement": "含AI生成内容",
+    "line": "qn"
+  }
 }
