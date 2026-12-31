@@ -1,0 +1,65 @@
+{
+ "segs": [
+  "flame",
+  "title",
+  "siphon",
+  "mortar",
+  "trident",
+  "quick",
+  "boats",
+  "end"
+ ],
+ "music": [
+  {
+   "id": "battlecry",
+   "seg": "flame",
+   "at": 0,
+   "len": 10.6,
+   "db": -20,
+   "fin": 0.3,
+   "fout": 0.8
+  },
+  {
+   "id": "dutchman",
+   "seg": "title",
+   "at": -0.6,
+   "len": 6.0,
+   "db": -19,
+   "fin": 0.3,
+   "fout": 0.8
+  },
+  {
+   "id": "battlecry",
+   "seg": "siphon",
+   "at": 0,
+   "len": 33.5,
+   "db": -20,
+   "fin": 0.4,
+   "fout": 1.2,
+   "from": 12
+  },
+  {
+   "id": "dutchman",
+   "seg": "boats",
+   "at": 0.2,
+   "len": 26.6,
+   "db": -20,
+   "fin": 0.8,
+   "fout": 0.8,
+   "from": 6
+  },
+  {
+   "id": "battlecry",
+   "seg": "end",
+   "at": 0.1,
+   "len": 5.8,
+   "db": -19,
+   "fin": 0.4,
+   "fout": 1.8,
+   "from": 24
+  }
+ ],
+ "gain": {
+  "title": -3
+ }
+}

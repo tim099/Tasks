@@ -1,0 +1,281 @@
+{
+ "voices": {
+  "zh-Hans": {
+   "engine": "edge",
+   "voice": "大肥魚"
+  },
+  "zh-Hant": {
+   "engine": "edge",
+   "voice": "大肥魚"
+  },
+  "en": {
+   "engine": "edge",
+   "voice": "en-US-AvaMultilingualNeural"
+  }
+ },
+ "versions": {
+  "bilibili": {
+   "main": "zh-Hans",
+   "say": "zh-Hans"
+  },
+  "youtube-zh": {
+   "main": "zh-Hant",
+   "sub": "en",
+   "say": "zh-Hans"
+  },
+  "youtube-en": {
+   "main": "en",
+   "say": "en"
+  }
+ },
+ "lines": [
+  {
+   "id": "flame1",
+   "seg": "flame",
+   "t0": 0.5,
+   "t1": 3.0,
+   "style": {
+    "size": 68
+   },
+   "text": {
+    "zh-Hans": "今天的主题：喷火。",
+    "zh-Hant": "今天的主題：噴火。",
+    "en": "Today: breathing fire."
+   }
+  },
+  {
+   "id": "flame2",
+   "seg": "flame",
+   "t0": 3.2,
+   "t1": 5.5,
+   "style": {},
+   "text": {
+    "zh-Hans": "火筒船，贴脸烧。",
+    "zh-Hant": "火筒船，貼臉燒。",
+    "en": "Fire trunks, at point-blank range."
+   }
+  },
+  {
+   "id": "flame3",
+   "seg": "flame",
+   "t0": 5.8,
+   "t1": 10.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "喷到哪里，哪里就着火。",
+    "zh-Hant": "噴到哪裡，哪裡就著火。",
+    "en": "Whatever it touches, burns."
+   }
+  },
+  {
+   "id": "title",
+   "seg": "title",
+   "t0": 0.6,
+   "t1": 5.5,
+   "style": {
+    "kind": "logo"
+   },
+   "text": {
+    "zh-Hans": "喷火船与奇怪的武器",
+    "zh-Hant": "噴火船與奇怪的武器",
+    "en": "Fire Ships & Odd Weapons"
+   },
+   "say": {
+    "zh-Hans": "Blocksail。喷火船，与奇怪的武器。",
+    "zh-Hant": "Blocksail。噴火船，與奇怪的武器。",
+    "en": "Blocksail. Fire ships, and odd weapons."
+   }
+  },
+  {
+   "id": "siphon1",
+   "seg": "siphon",
+   "t0": 0.3,
+   "t1": 3.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "拜占庭战船，一千多年前就会喷火。",
+    "zh-Hant": "拜占庭戰船，一千多年前就會噴火。",
+    "en": "Byzantine warships did it over 1,000 years ago."
+   }
+  },
+  {
+   "id": "siphon2",
+   "seg": "siphon",
+   "t0": 3.9,
+   "t1": 7.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "希腊火，隔着海面烧过去。",
+    "zh-Hant": "希臘火，隔著海面燒過去。",
+    "en": "Greek fire, straight across the water."
+   }
+  },
+  {
+   "id": "mortar1",
+   "seg": "mortar",
+   "t0": 0.4,
+   "t1": 4.2,
+   "style": {},
+   "text": {
+    "zh-Hans": "臼炮船，炮弹先飞上天。",
+    "zh-Hant": "臼砲船，砲彈先飛上天。",
+    "en": "The mortar ship fires at the sky."
+   }
+  },
+  {
+   "id": "mortar2",
+   "seg": "mortar",
+   "t0": 4.7,
+   "t1": 8.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "然后，从头顶掉下来。",
+    "zh-Hant": "然後，從頭頂掉下來。",
+    "en": "Then it all comes down."
+   }
+  },
+  {
+   "id": "tri1",
+   "seg": "trident",
+   "t0": 0.4,
+   "t1": 4.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "三叉戟炮，一门三管。这门是我们编的。",
+    "zh-Hant": "三叉戟砲，一門三管。這門是我們編的。",
+    "en": "Trident guns: three barrels each. We made these up."
+   }
+  },
+  {
+   "id": "tri2",
+   "seg": "trident",
+   "t0": 5.2,
+   "t1": 8.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "一轮齐射，对面就安静了。",
+    "zh-Hant": "一輪齊射，對面就安靜了。",
+    "en": "One broadside, and it gets quiet over there."
+   }
+  },
+  {
+   "id": "quick1",
+   "seg": "quick",
+   "t0": 0.4,
+   "t1": 4.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "到了十九世纪末，速射炮根本不给你喘气。",
+    "zh-Hant": "到了十九世紀末，速射砲根本不給你喘氣。",
+    "en": "By the 1890s, quick-firing guns never let up."
+   }
+  },
+  {
+   "id": "boat1",
+   "seg": "boats",
+   "t0": 0.4,
+   "t1": 3.1,
+   "style": {},
+   "text": {
+    "zh-Hans": "对了，上一支片子，",
+    "zh-Hant": "對了，上一支片子，",
+    "en": "By the way, in our last video,"
+   }
+  },
+  {
+   "id": "boat2",
+   "seg": "boats",
+   "t0": 3.2,
+   "t1": 5.5,
+   "style": {},
+   "text": {
+    "zh-Hans": "小艇少得离谱，对吧？",
+    "zh-Hant": "小艇少得離譜，對吧？",
+    "en": "the boats were absurdly few, right?"
+   }
+  },
+  {
+   "id": "boat3",
+   "seg": "boats",
+   "t0": 5.7,
+   "t1": 9.3,
+   "style": {},
+   "text": {
+    "zh-Hans": "这次，给她挂上两艘大艇。点火！",
+    "zh-Hant": "這次，給她掛上兩艘大艇。點火！",
+    "en": "So we gave her two big boats. Light it!"
+   }
+  },
+  {
+   "id": "boat4",
+   "seg": "boats",
+   "t0": 9.7,
+   "t1": 14.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "来不及上艇的，就从船舷跳下去。",
+    "zh-Hant": "來不及上艇的，就從船舷跳下去。",
+    "en": "No seat? Jump over the side."
+   }
+  },
+  {
+   "id": "boat5",
+   "seg": "boats",
+   "t0": 15.3,
+   "t1": 20.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "大艇坐满人，划向旁边的友舰。",
+    "zh-Hant": "大艇坐滿人，划向旁邊的友艦。",
+    "en": "Packed boats row for the friendly ship."
+   }
+  },
+  {
+   "id": "boat6",
+   "seg": "boats",
+   "t0": 21.3,
+   "t1": 26.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "爬上友舰，下一场，继续打。",
+    "zh-Hant": "爬上友艦，下一場，繼續打。",
+    "en": "Climb aboard, and fight again next time."
+   }
+  },
+  {
+   "id": "endlogo",
+   "seg": "end",
+   "t0": 0.3,
+   "t1": 6,
+   "style": {
+    "kind": "logo"
+   },
+   "text": {
+    "zh-Hans": "造船 · 海战 · 贸易 · 探险",
+    "zh-Hant": "造船 · 海戰 · 貿易 · 探險",
+    "en": "Shipbuilding · Battle · Trade · Exploration"
+   },
+   "say": {}
+  },
+  {
+   "id": "end1",
+   "seg": "end",
+   "t0": 1.2,
+   "t1": 5.4,
+   "style": {
+    "size": 44,
+    "y": 760
+   },
+   "text": {
+    "zh-Hans": "游戏开发中，还想看什么武器？评论区告诉我们",
+    "zh-Hant": "遊戲開發中，還想看什麼武器？留言告訴我們",
+    "en": "In development. Which weapon next?"
+   },
+   "say": {
+    "zh-Hans": "还想看什么武器？在评论区告诉我们。",
+    "zh-Hant": "還想看什麼武器？留言告訴我們。",
+    "en": "Which weapon should we show next? Tell us in the comments."
+   }
+  }
+ ]
+}

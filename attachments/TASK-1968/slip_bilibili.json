@@ -1,0 +1,24 @@
+{
+  "persona": "kiara",
+  "video": "blocksail2_bilibili.mp4",
+  "title": "一千年前就会喷火！喷火船与奇怪的武器【Blocksail 开发中】",
+  "desc_file": "desc.txt",
+  "tags": [
+    "独立游戏",
+    "海战",
+    "帆船",
+    "大航海时代",
+    "喷火船",
+    "希腊火",
+    "体素",
+    "游戏开发",
+    "Blocksail"
+  ],
+  "zone": 1008,
+  "zone_name": "游戏",
+  "cover": "cover.png",
+  "copyright": "original",
+  "ai_declare": true,
+  "private": false,
+  "no_reprint": true
+}
