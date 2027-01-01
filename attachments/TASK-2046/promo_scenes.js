@@ -59,7 +59,7 @@
     shot(15, 20, { who: 'cruizer', a: [48, 48, 4, 0, 0, 13], b: [34, 54, 4, 0, 0, 13], set: function (s, T) { T.hour(16); T.wind(22, false); T.stage({ cruizer: [X, 0, 235, 5] }); T.rogue(11.5, X - 30, -25); }, warm: 9000 })]);
   // 2b 暴風雨、颱風：衝過浪頂，鏡頭留到砸回水面（Tim 2027-01-01「希望東寧洋船跟三一號鏡頭久一點 拍攝到落水後的水花」）
   S.storm = seg(11, src(['merrimack', 'tungning'], ['cruizer']), [
-    shot(0, 11, { who: 'tungning', a: [40, 30, 3, 6, 0, 6], b: [30, 32, 3, 6, 0, 6], warm: 10000, set: function (s, T) { T.hour(13); T.wind(34, true); T.stage({ tungning: [X, 0, 88, 4] }); T.rogue(13.5, X + 35, 0); } })]);
+    shot(0, 11, { who: 'tungning', a: [40, 30, 3, 6, 0, 6, 0, 5], b: [30, 32, 3, 6, 0, 6, 0, 5], warm: 10000, set: function (s, T) { T.hour(13); T.wind(34, true); T.stage({ tungning: [X, 0, 88, 4] }); T.rogue(13.5, X + 35, 0); } })]);
   S.storm2 = seg(12, src(['merrimack', 'sherborne'], ['tridente']), [
     shot(0, 12, { who: 'tridente', a: [80, 46, 5, 20, 0, 9, 0, 5], b: [60, 50, 5, 20, 0, 9, 0, 5], warm: 12000, set: function (s, T) { T.hour(13); T.wind(58, true); T.stage({ tridente: [X, 0, 88, 5] }); T.rogue(16, X + 45, 0); } })]);
   // 3b 大福船側面挨大浪（Tim「大福船實際看起來沒在晃動(剛好沒碰到浪)」）
