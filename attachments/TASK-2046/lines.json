@@ -1,0 +1,375 @@
+{
+ "voices": {
+  "zh-Hans": {
+   "engine": "edge",
+   "voice": "Claude大小姐"
+  },
+  "zh-Hant": {
+   "engine": "edge",
+   "voice": "Claude大小姐"
+  },
+  "en": {
+   "engine": "edge",
+   "voice": "en-US-AvaMultilingualNeural"
+  }
+ },
+ "versions": {
+  "bilibili": {
+   "main": "zh-Hans",
+   "say": "zh-Hans"
+  },
+  "youtube-zh": {
+   "main": "zh-Hant",
+   "sub": "en",
+   "say": "zh-Hans"
+  },
+  "youtube-en": {
+   "main": "en",
+   "say": "en"
+  }
+ },
+ "lines": [
+  {
+   "id": "hook1",
+   "seg": "hook",
+   "t0": 0.4,
+   "t1": 4.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "这道浪，比船还高。",
+    "zh-Hant": "這道浪，比船還高。",
+    "en": "That wave is taller than the ship."
+   }
+  },
+  {
+   "id": "title",
+   "seg": "title",
+   "t0": 0.6,
+   "t1": 5.8,
+   "style": {
+    "kind": "logo"
+   },
+   "text": {
+    "zh-Hans": "大浪来了",
+    "zh-Hant": "大浪來了",
+    "en": "Here Comes the Sea"
+   },
+   "say": {
+    "zh-Hans": "Blocksail。新版海浪，来了。",
+    "en": "Here Comes the Sea"
+   }
+  },
+  {
+   "id": "ladder1",
+   "seg": "ladder",
+   "t0": 0.3,
+   "t1": 4.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "微风：船屋慢慢晃。",
+    "zh-Hant": "微風：船屋慢慢晃。",
+    "en": "Light breeze. The houseboat just rocks."
+   }
+  },
+  {
+   "id": "ladder2",
+   "seg": "ladder",
+   "t0": 5.2,
+   "t1": 9.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "清风：满帆，跑起来。",
+    "zh-Hant": "清風：滿帆，跑起來。",
+    "en": "Fresh breeze. All sail set."
+   }
+  },
+  {
+   "id": "ladder3",
+   "seg": "ladder",
+   "t0": 10.2,
+   "t1": 14.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "大风：浪头开始翻白。",
+    "zh-Hant": "大風：浪頭開始翻白。",
+    "en": "Near gale. Crests turn white."
+   }
+  },
+  {
+   "id": "ladder4",
+   "seg": "ladder",
+   "t0": 15.2,
+   "t1": 19.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "烈风：浪跟甲板一样高了。",
+    "zh-Hant": "烈風：浪跟甲板一樣高了。",
+    "en": "Strong gale. Waves reach deck height."
+   }
+  },
+  {
+   "id": "storm1",
+   "seg": "storm",
+   "t0": 0.5,
+   "t1": 4.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "暴风雨，轮到东宁洋船。",
+    "zh-Hant": "暴風雨，輪到東寧洋船。",
+    "en": "Storm. The Tungning junk takes it on."
+   }
+  },
+  {
+   "id": "storm2",
+   "seg": "storm",
+   "t0": 4.7,
+   "t1": 7.3,
+   "style": {},
+   "text": {
+    "zh-Hans": "整艘飞起来，再砸回水里。",
+    "zh-Hant": "整艘飛起來，再砸回水裡。",
+    "en": "She leaves the water, then comes back down."
+   }
+  },
+  {
+   "id": "storm21",
+   "seg": "storm2",
+   "t0": 0.5,
+   "t1": 6.0,
+   "style": {},
+   "text": {
+    "zh-Hans": "台风，三叉戟号正面撞上去。",
+    "zh-Hant": "颱風，三叉戟號正面撞上去。",
+    "en": "Typhoon. The Tridente meets it head on."
+   }
+  },
+  {
+   "id": "size1",
+   "seg": "size",
+   "t0": 0.4,
+   "t1": 5.0,
+   "style": {},
+   "text": {
+    "zh-Hans": "同一片台风，大船和竹筏。",
+    "zh-Hant": "同一片颱風，大船和竹筏。",
+    "en": "Same typhoon: a giant and a raft."
+   }
+  },
+  {
+   "id": "size2",
+   "seg": "size",
+   "t0": 10.3,
+   "t1": 15.7,
+   "style": {},
+   "text": {
+    "zh-Hans": "威尼斯加莱赛战船：又长又矮，最怕这种浪。",
+    "zh-Hant": "威尼斯加萊賽戰船：又長又矮，最怕這種浪。",
+    "en": "Venetian galleass: long, low, and not built for this."
+   }
+  },
+  {
+   "id": "size3",
+   "seg": "size",
+   "t0": 16.3,
+   "t1": 21.7,
+   "style": {},
+   "text": {
+    "zh-Hans": "东加双体船，和维京长船。",
+    "zh-Hant": "東加雙體船，和維京長船。",
+    "en": "A Tongan double canoe and a longship."
+   }
+  },
+  {
+   "id": "dafu1",
+   "seg": "dafu",
+   "t0": 0.5,
+   "t1": 6.0,
+   "style": {},
+   "text": {
+    "zh-Hans": "大福船，侧面挨了一道大浪。",
+    "zh-Hant": "大福船，側面挨了一道大浪。",
+    "en": "A great Fujian warship takes one on the side."
+   }
+  },
+  {
+   "id": "angle1",
+   "seg": "angle",
+   "t0": 0.4,
+   "t1": 6.6,
+   "style": {},
+   "text": {
+    "zh-Hans": "竹筏真的没救？四张竹筏，四个角度。",
+    "zh-Hant": "竹筏真的沒救？四張竹筏，四個角度。",
+    "en": "Is the raft hopeless? Four rafts, four headings."
+   }
+  },
+  {
+   "id": "angle2",
+   "seg": "angle",
+   "t0": 7.4,
+   "t1": 12.2,
+   "style": {},
+   "text": {
+    "zh-Hans": "同一道疯狗浪，再来一次。",
+    "zh-Hant": "同一道瘋狗浪，再來一次。",
+    "en": "Same rogue wave. Again."
+   }
+  },
+  {
+   "id": "angle3",
+   "seg": "angle",
+   "t0": 13.6,
+   "t1": 16.9,
+   "style": {},
+   "text": {
+    "zh-Hans": "侧着的，翻了。正对的，冲上浪顶摔下来。",
+    "zh-Hant": "側著的，翻了。正對的，衝上浪頂摔下來。",
+    "en": "Side on: over. Head on: up, then down hard."
+   }
+  },
+  {
+   "id": "angle4",
+   "seg": "angle",
+   "t0": 17.0,
+   "t1": 19.3,
+   "style": {},
+   "text": {
+    "zh-Hans": "顺着浪的，稳稳漂走。",
+    "zh-Hant": "順著浪的，穩穩漂走。",
+    "en": "With the wave: just rides along."
+   }
+  },
+  {
+   "id": "trinidad1",
+   "seg": "trinidad",
+   "t0": 0.4,
+   "t1": 5.4,
+   "style": {},
+   "text": {
+    "zh-Hans": "观众点名的圣三一号：四层炮甲板。",
+    "zh-Hant": "觀眾點名的聖三一號：四層砲甲板。",
+    "en": "By request: Santísima Trinidad, four gun decks."
+   }
+  },
+  {
+   "id": "trinidad2",
+   "seg": "trinidad",
+   "t0": 10.3,
+   "t1": 16.5,
+   "style": {},
+   "text": {
+    "zh-Hans": "台风加疯狗浪，她正面顶上去。",
+    "zh-Hant": "颱風加瘋狗浪，她正面頂上去。",
+    "en": "Typhoon plus rogue wave, head on."
+   }
+  },
+  {
+   "id": "urk1",
+   "seg": "urk",
+   "t0": 0.4,
+   "t1": 6.8,
+   "style": {},
+   "text": {
+    "zh-Hans": "1661 年 8 月，荷兰援军到大员，撞上风暴。",
+    "zh-Hant": "1661 年 8 月，荷蘭援軍到大員，撞上風暴。",
+    "en": "August 1661: a Dutch relief fleet meets a storm off Formosa."
+   },
+   "say": {
+    "zh-Hans": "一六六一年八月，荷兰援军开到大员，撞上风暴。",
+    "en": "August 1661: a Dutch relief fleet meets a storm off Formosa."
+   }
+  },
+  {
+   "id": "urk2",
+   "seg": "urk",
+   "t0": 7.4,
+   "t1": 13.4,
+   "style": {},
+   "text": {
+    "zh-Hans": "船队砍断锚缆，往外海漂。",
+    "zh-Hant": "船隊砍斷錨纜，往外海漂。",
+    "en": "The fleet cut its anchors and ran for open sea."
+   }
+  },
+  {
+   "id": "ashore1",
+   "seg": "ashore",
+   "t0": 0.4,
+   "t1": 4.0,
+   "style": {},
+   "text": {
+    "zh-Hans": "乌尔克号没能漂远。",
+    "zh-Hant": "烏爾克號沒能漂遠。",
+    "en": "Urk did not get far."
+   }
+  },
+  {
+   "id": "ashore2",
+   "seg": "ashore",
+   "t0": 9.8,
+   "t1": 15.2,
+   "style": {},
+   "text": {
+    "zh-Hans": "她搁浅在大员北边的岸上。",
+    "zh-Hant": "她擱淺在大員北邊的岸上。",
+    "en": "She ended up aground, north of Tayouan."
+   }
+  },
+  {
+   "id": "monitor1",
+   "seg": "monitor",
+   "t0": 0.6,
+   "t1": 7.0,
+   "style": {},
+   "text": {
+    "zh-Hans": "1862 年 12 月 30 日，铁甲舰莫尼特号被拖往南方。",
+    "zh-Hant": "1862 年 12 月 30 日，鐵甲艦莫尼特號被拖往南方。",
+    "en": "30 December 1862: USS Monitor, under tow, heads south."
+   },
+   "say": {
+    "zh-Hans": "一八六二年十二月三十日，铁甲舰莫尼特号，被拖着往南走。",
+    "en": "30 December 1862: USS Monitor, under tow, heads south."
+   }
+  },
+  {
+   "id": "monitor2",
+   "seg": "monitor",
+   "t0": 7.6,
+   "t1": 13.2,
+   "style": {},
+   "text": {
+    "zh-Hans": "甲板几乎贴着水面，一歪，水就上来了。",
+    "zh-Hant": "甲板幾乎貼著水面，一歪，水就上來了。",
+    "en": "Her deck sat almost at the waterline."
+   }
+  },
+  {
+   "id": "monitor3",
+   "seg": "monitor",
+   "t0": 17.2,
+   "t1": 23.4,
+   "style": {},
+   "text": {
+    "zh-Hans": "除夕凌晨，她翻沉了，16 人没能回来。",
+    "zh-Hant": "除夕凌晨，她翻沉了，16 人沒能回來。",
+    "en": "Before dawn on the 31st she went down. 16 men were lost."
+   },
+   "say": {
+    "zh-Hans": "除夕凌晨，她翻沉了。十六个人，没能回来。",
+    "en": "Before dawn on the 31st she went down. 16 men were lost."
+   }
+  },
+  {
+   "id": "end1",
+   "seg": "end",
+   "t0": 1.0,
+   "t1": 9.0,
+   "style": {},
+   "text": {
+    "zh-Hans": "浪来了，你把船头转向哪边？",
+    "zh-Hant": "浪來了，你把船頭轉向哪邊？",
+    "en": "A wave is coming. Which way do you turn?"
+   }
+  }
+ ]
+}

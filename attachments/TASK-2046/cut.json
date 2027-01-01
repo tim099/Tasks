@@ -1,0 +1,113 @@
+{
+ "segs": [
+  "hook",
+  "title",
+  "ladder",
+  "storm",
+  "storm2",
+  "size",
+  "dafu",
+  "angle",
+  "trinidad",
+  "urk",
+  "ashore",
+  "monitor",
+  "end"
+ ],
+ "music": [
+  {
+   "id": "dutchman",
+   "seg": "hook",
+   "at": 0,
+   "len": 11,
+   "db": -18,
+   "fin": 0.2,
+   "fout": 0.6,
+   "from": 0.1
+  },
+  {
+   "id": "folia",
+   "seg": "ladder",
+   "at": 0,
+   "len": 20.3,
+   "db": -21,
+   "fin": 0.8,
+   "fout": 1.0,
+   "from": 0.1
+  },
+  {
+   "id": "dutchman",
+   "seg": "storm",
+   "at": -0.4,
+   "len": 23.2,
+   "db": -19,
+   "fin": 0.6,
+   "fout": 0.8,
+   "from": 12
+  },
+  {
+   "id": "dutchman",
+   "seg": "size",
+   "at": 0,
+   "len": 30.8,
+   "db": -20,
+   "fin": 0.6,
+   "fout": 1.0,
+   "from": 38
+  },
+  {
+   "id": "battlecry",
+   "seg": "angle",
+   "at": 0,
+   "len": 19,
+   "db": -22,
+   "fin": 0.8,
+   "fout": 1.0,
+   "from": 0.1
+  },
+  {
+   "id": "dutchman",
+   "seg": "trinidad",
+   "at": 0,
+   "len": 18,
+   "db": -17,
+   "fin": 0.3,
+   "fout": 1.2,
+   "from": 30
+  },
+  {
+   "id": "pavana",
+   "seg": "urk",
+   "at": 0,
+   "len": 29.5,
+   "db": -20,
+   "fin": 0.8,
+   "fout": 1.0,
+   "from": 0.1
+  },
+  {
+   "id": "shenandoah",
+   "seg": "monitor",
+   "at": 0,
+   "len": 23.5,
+   "db": -20,
+   "fin": 0.8,
+   "fout": 1.6,
+   "from": 0.1
+  },
+  {
+   "id": "shenandoah",
+   "seg": "end",
+   "at": -0.3,
+   "len": 12,
+   "db": -18,
+   "fin": 0.4,
+   "fout": 2.2,
+   "from": 26
+  }
+ ],
+ "gain": {},
+ "trim": {
+  "angle": 19.4
+ }
+}
