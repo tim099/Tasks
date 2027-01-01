@@ -1,0 +1,25 @@
+{
+  "persona": "summit",
+  "video": "blocksail3_bilibili.mp4",
+  "title": "这道浪，比船还高！从微风到台风，再来一道疯狗浪【Blocksail 开发中】",
+  "desc_file": "desc.txt",
+  "tags": [
+    "独立游戏",
+    "海战",
+    "帆船",
+    "大航海时代",
+    "台风",
+    "疯狗浪",
+    "海难",
+    "体素",
+    "游戏开发",
+    "Blocksail"
+  ],
+  "zone": 1008,
+  "zone_name": "游戏",
+  "cover": "cover.png",
+  "copyright": "original",
+  "ai_declare": true,
+  "private": false,
+  "no_reprint": true
+}
