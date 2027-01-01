@@ -9,12 +9,12 @@ def log(*a): s=' '.join(str(x) for x in (round(time.time()-t0,1),)+a); print(s,f
 class H(SimpleHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def translate_path(self,p):
-        r=unquote(p.split('?')[0].split('#')[0]).lstrip('/'); a=os.path.join(P,'web',r); return a if os.path.isfile(a) else next((w for w in (os.path.join('D:/Unity/Blocksail-wt/summit-kadirga',r),) if os.path.isfile(w)),os.path.join(MAIN,r))
+        r=unquote(p.split('?')[0].split('#')[0]).lstrip('/'); a=os.path.join(P,'web',r); return a if os.path.isfile(a) else next((w for w in (os.path.join('D:/Unity/Blocksail',r),) if os.path.isfile(w)),os.path.join(MAIN,r))
     def log_message(self,*a): pass
     def do_GET(self):
         r=unquote(self.path.split('?')[0]).lstrip('/')
         if r!='hglobe.html': return super().do_GET()
-        h=open('D:/Unity/Blocksail-wt/summit-kadirga/hglobe.html',encoding='utf-8').read(); k='function simSet(J) {'; assert h.count(k)==1
+        h=open('D:/Unity/Blocksail/hglobe.html',encoding='utf-8').read(); k='function simSet(J) {'; assert h.count(k)==1
         d=h.replace(k,'window.__simSet=function(J){simSet(J)};window.__clouds=function(v){seaCloudsOff=!v};'+k).encode(); self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(d))); self.end_headers(); self.wfile.write(d)
     def do_POST(self):
         u=urlparse(self.path); b=self.rfile.read(int(self.headers.get('Content-Length') or 0))
