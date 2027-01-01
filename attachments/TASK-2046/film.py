@@ -41,7 +41,13 @@ def yuva(path):
 def seg_job(j):
     ver,s,out,lim=j; D=f'{P}/film/layer/{ver}'; same=set(json.load(open(f'{D}/same.json'))[s]); i=av.open(f'{P}/out/{s}/{s}.mp4'); st=i.streams.video[0]; st.thread_type='AUTO'; fps=round(float(st.average_rate)); o=av.open(out,'w')
     v=o.add_stream('h264_nvenc',rate=fps,options={'preset':'p6','tune':'hq','rc':'vbr','cq':'21','maxrate':'28M','bufsize':'40M','profile':'high'}); v.bit_rate=20_000_000; v.width,v.height,v.pix_fmt=st.width,st.height,'yuv420p'; cc=v.codec_context; cc.color_range=1; cc.color_primaries=cc.color_trc=cc.colorspace=1; n=0; L=None; R=av.video.reformatter.VideoReformatter(); hit=0
-    for f in i.decode(st):
+    def frames():                                                                                                   # 第 0 格是上一幕的殘影（錄的時候鏡頭剛換好、天氣還沒畫進去）⇒ 用第 1 格頂替
+        k=0
+        for f in i.decode(st):
+            k+=1
+            if k==2: yield f
+            if k>1: yield f
+    for f in frames():
         if n>=lim: break
         f=R.reformat(f,format='yuv420p',src_colorspace='ITU709',dst_colorspace='ITU709',src_color_range='JPEG' if f.color_range==2 else 'MPEG',dst_color_range='MPEG'); p=f'{D}/{s}/{n:05}.png'
         if os.path.exists(p): L=yuva(p)

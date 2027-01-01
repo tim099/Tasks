@@ -43,7 +43,7 @@ with sync_playwright() as p:
                 for k in range(int(r['n'])):
                     while time.time()-t1<k*r['ms']/1000: pg.wait_for_timeout(15)
                     pg.screenshot(path=f'{L}/{n}_{k:02d}.jpg',type='jpeg',quality=85)
-                    st.append(pg.evaluate('ids=>ids.map(i=>__s.T.at(i))',r['ids']))
+                    st.append(pg.evaluate('ids=>ids.map(i=>__s.T.at(i).concat(__s.ship(i).c.slice(0,2).map(Math.round)))',r['ids']))
                 r['st']=st
             import json; open(f'{L}/{n}.out','w',encoding='utf-8').write(json.dumps(r,ensure_ascii=False))
         pg.wait_for_timeout(100)

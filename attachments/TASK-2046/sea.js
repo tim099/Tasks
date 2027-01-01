@@ -2,7 +2,7 @@
 (function (G) {
   'use strict';
   var E = G.Trailer, M = E.M, C = G.TrailerClock, DEG = Math.PI / 180, MET = 111195;
-  var SITES = { ocean: [-35, 24], penghu: [119.3, 23.55], tainan: [120.02, 22.96], gibraltar: [-5.52, 35.96], pacific: [122.1, 23.6], hatteras: [-75.0, 34.9], taijiang: [120.03, 23.07], tayouan: [119.8, 22.9], shoal: [120.0467, 23.07], beach: [121.64, 23.95] };
+  var SITES = { ocean: [-35, 24], penghu: [119.3, 23.55], tainan: [120.02, 22.96], gibraltar: [-5.52, 35.96], pacific: [122.1, 23.6], hatteras: [-75.0, 34.9], taijiang: [120.03, 23.07], tayouan: [119.8, 22.9], shoal: [120.0467, 23.07], beach: [121.64, 23.95], keelung: [121.745, 25.155] };
   var CSS = 'body > :not(#cv) { opacity: 0 !important; pointer-events: none !important; transition: none !important; }\n#cv { cursor: none !important; }';
   E.DRV.sea = {
     url: function (s) {

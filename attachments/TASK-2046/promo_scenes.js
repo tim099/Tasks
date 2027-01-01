@@ -67,7 +67,7 @@
     shot(0, 9, { who: 'dafu', a: [-8, -50, 4, 2, 0, 9, 0, 4], b: [4, -46, 4, 2, 0, 9, 0, 4], log: ['dafu', 'haicang'], warm: 13000, set: function (s, T) { T.hour(13); T.wind(36, true); T.stage({ dafu: [X, 0, 0, 1], haicang: [X + 34, 46, 10, 1] }); T.rogue(17, X, 0); }, pre: once(8, function (s, T) { T.put(T.id('dafu'), X, 0, 0, 1); T.put(T.id('haicang'), X + 34, 46, 10, 1); }) })]);
   // 3 大船小船：同一片颱風
   S.size = seg(22, src(['merrimack', 'trinidad', 'tekpai', 'longship', 'dafu'], ['galeazza', 'tongiaki', 'haicang', 'sampan']), [
-    shot(0, 10, { who: 'tekpai', a: [6, 34, 3, -2, -8, 4], b: [0, 38, 3, -2, -8, 5], log: ['tekpai', 'sampan', 'trinidad'], warm: 11000, set: function (s, T) { T.hour(13); T.wind(45, true); T.stage({ trinidad: [X + 70, 4, 190, 0], tekpai: [X, 0, 190, 0], sampan: [X - 4, 20, 190, 0] }); T.rogue(17, X, 0); }, pre: once(9.5, function (s, T) { T.put(T.id('tekpai'), X, 0, 190, 0); T.put(T.id('sampan'), X - 4, 20, 190, 0); T.put(T.id('trinidad'), X + 70, 4, 190, 0); }) }),
+    shot(0, 10, { who: 'tekpai', a: [6, 34, 3, -2, -8, 4], b: [0, 38, 3, -2, -8, 5], log: ['tekpai', 'sampan', 'trinidad'], warm: 11000, set: function (s, T) { T.hour(13); T.wind(45, true); T.stage({ trinidad: [X + 70, 4, 190, 0], tekpai: [X, 0, 190, 0], sampan: [X - 4, 20, 190, 0] }); T.rogue(17, X, 0); }, pre: once(7.5, function (s, T) { T.put(T.id('tekpai'), X, 0, 190, 0); T.put(T.id('sampan'), X - 4, 20, 190, 0); T.put(T.id('trinidad'), X + 70, 4, 190, 0); }) }),
     shot(10, 16, { who: 'galeazza', a: [60, -40, 3, 4, 0, 9], b: [44, -48, 3, 0, 0, 9], set: function (s, T) { T.hour(13); T.wind(45, true); T.stage({ galeazza: [X, 0, 85, 3] }); }, warm: 9000 }),
     shot(16, 22, { who: 'tongiaki', a: [28, 32, 3, 0, 0, 5], b: [20, 36, 3, 0, 0, 5], log: ['tongiaki', 'longship'], set: function (s, T) { T.hour(13); T.wind(45, true); T.stage({ tongiaki: [X, 0, 60, 2], longship: [X - 6, 44, 70, 3] }); }, warm: 8000 })]);
   // 4 四種角度，同一道瘋狗浪（颱風級的浪；四艘在浪到之前 9 秒擺好）
@@ -84,11 +84,13 @@
   S.urk = seg(14, src(['merrimack', 'urk'], ['koudekerke', 'graveland', 'ankeveen', 'vink'], { site: 'tayouan', tod: 15, year: 1661, month: 8, day: 12 }), [
     shot(0, 7, { who: 'urk', a: [46, 40, 3, 0, 0, 9], b: [34, 46, 3, 0, 0, 9], warm: 9000, set: function (s, T) { T.wind(28, true); T.stage({ urk: [X, 0, 80, 3], koudekerke: [X + 10, 95, 80, 3], graveland: [X + 120, 40, 80, 3], ankeveen: [X + 150, 130, 80, 3], vink: [X - 60, 150, 80, 3] }); } }),
     shot(7, 14, { who: 'urk', a: [-40, 40, 3, 6, 0, 9], b: [-30, 46, 3, 6, 0, 9], warm: 9000, set: function (s, T) { T.wind(36, true); T.stage({ urk: [X, 0, 250, 4], koudekerke: [X - 110, 60, 250, 4], graveland: [X - 70, -90, 250, 4] }); } })]);
-  //   被大浪拍上岸（Tim「可以用暴風雨大浪把船拍到岸上試試」）：場地借東岸一段水深貼岸的沙灘（大員外海太淺，大浪進不來）。
-  //   ⛔ 灘頭那一瞬間不能一鏡拍完：靠岸的浪畫面上會變平，物理照外海的大浪算 ⇒ 船飛在半空。所以先拍離岸 300 公尺被打翻，再接浪退之後擱在沙上。
+  //   被大浪拍上岸（Tim「可以用暴風雨大浪把船拍到岸上試試」「可以嘗試一鏡到底 拍攝拍上岸擱淺」）：場地借東岸一段水深貼岸的沙灘（大員外海太淺，大浪進不來）。
+  //   一鏡到底：大浪從外海推過來 ⇒ 船被抬起來往岸上衝 ⇒ 浪退、擱在沙上。岸在西邊，浪往西走；鏡頭在岸上往外海看。
+  var ASH = G.ASH || { x: -1205, y: 3000, h: 185, r: [6.5, -1200, 3000], w: 45, a: [-1296, 2962, 9, -1200, 3002, 5, 0, 3], b: [-1284, 2972, 6, -1222, 3000, 5, 0, 3] };
   S.ashore = seg(16, src(['merrimack', 'urk'], ['koudekerke'], { site: 'beach', tod: 15, year: 1661, month: 8, day: 17 }), [
-    shot(0, 9, { who: 'urk', a: [46, -26, 5, 0, 2, 5, 0, 4], b: [40, -32, 5, 0, 2, 5, 0, 4], log: ['urk'], warm: 7000, set: function (s, T) { T.hour(14); T.wind(24, true); T.stage({ urk: [-930, 3000, 185, 2] }); T.rogue(10.5, -940, 3000); } }),
-    shot(9, 16, { who: 'urk', a: [-40, -38, 6, 4, 2, 6, 0, 1], b: [-46, -24, 7, 4, 2, 6, 0, 1], log: ['urk'], warm: 14000, set: function (s, T) { T.hour(6.6); T.wind(3, false); T.stage({ urk: [-1246, 3000, 350, 0] }); } })]);
+    shot(0, 16, { a: ASH.a, b: ASH.b, log: ['urk'], warm: 9000, set: function (s, T) { T.hour(12.5); T.gain = 1.35; T.wind(ASH.w, true); T.stage({ urk: [ASH.x, ASH.y, ASH.h, 0] }); T.rogue(ASH.r[0] + 9, ASH.r[1], ASH.r[2]); }, pre: once(6, function (s, T) { T.put(T.id('urk'), ASH.x, ASH.y, ASH.h, 0); }) })]);
+  // 檢查用：港口（碼頭平常天、颱風時水淹到哪）
+  S.porttest = seg(4, src(['merrimack', 'urk'], ['koudekerke'], { site: 'keelung', tod: 10, year: 1700, month: 8, day: 17, wdir: 0 }), [shot(0, 4, { who: 'urk', a: [40, 20, 9, 0, 0, 4], set: function (s, T) { T.wind(5, false); } })]);
   // 7 莫尼特號：1862 年除夕前夜，哈特拉斯角外海
   //   一鏡到底（Tim「莫尼特號被浪打翻那段 希望一鏡到底」）：入夜、旁邊的明輪船照著；風浪在第 3 秒起來
   S.monitor = seg(24, src(['merrimack', 'monitor'], ['susquehanna'], { site: 'hatteras', tod: 21, year: 1862, month: 12, day: 30 }), [
