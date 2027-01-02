@@ -6,13 +6,15 @@
   var CSS = 'body > :not(#cv) { opacity: 0 !important; pointer-events: none !important; transition: none !important; }\n#cv { cursor: none !important; }';
   E.DRV.sea = {
     url: function (s) {
-      var d = s.def, at = SITES[d.site || 'gibraltar'], n = function (L) { return { side: {}, units: L.map(function () { return {}; }) }; };
+      var d = s.def, whole = null; if (d.battle) { var rq = new XMLHttpRequest(); rq.open('GET', 'trailer/' + d.battle + '.json', false); rq.send(); whole = JSON.parse(rq.responseText); d.blue = whole.blue; d.red = whole.red; }   // 整場戰役（mkbattle.cjs）：名單、船位、分隊命令、史實劇本都照它
+      var at = SITES[d.site || 'gibraltar'], n = function (L) { return { side: {}, units: L.map(function () { return {}; }) }; };
       var sc = { id: 'promo', site: d.site || 'gibraltar', weather: d.weather || 'clear', tod: d.tod == null ? 16 : d.tod, dist: d.dist || 120, wdir: d.wdir == null ? 90 : d.wdir, wspd: d.wspd || 1,
         stormWind: 1, stormWaves: 2.5, year: d.year, month: d.month, day: d.day, blue: d.blue, red: d.red, rule: 0, radius: 6000, maxHeight: 1000, ai: { blue: n(d.blue), red: n(d.red) }, flags: d.flags,
         strike: { enabled: false, hit: 2, crew: 135, hull: 85, flag: 24, ally: 10, main: 0, other: 0, threshold: 0, label: 'never' }, vortex: null, lon: at[0], lat: at[1] };
       // 船多的場：沿一條線排會排出戰場（6 公里）而被當成離場 ⇒ 開場先排成方陣，擺場時再各就各位
       if (d.red.length > 30) { var ex = MET * Math.cos(at[1] * DEG), pos = function (x, y) { return { lon: at[0] + x / ex, lat: at[1] + y / MET, hdg: 90, u: 0 }; };
         sc.positions = { blue: d.blue.map(function (_, i) { return pos(0, -140 * i); }), red: d.red.map(function (_, i) { return pos(-400 - 150 * Math.floor(i / 12), (i % 12 - 5.5) * 110); }) }; }
+      if (whole) sc = whole;
       s.sc = sc; s.fin = null;
       s.el.voyageInstance = { scenario: sc, hint: function () { }, error: function (e) { s.err2 = e; E.log('⚠ 副本：' + (e && e.message || e)); }, finish: function (r) { s.fin = r; } };
       return 'hglobe.html?' + new URLSearchParams(Object.assign({ instance: '1', ui: 'sail', play: '0', vox: '1', ship3d: d.blue[0] }, G.FilmCfg.url));
