@@ -9,16 +9,16 @@ def log(*a): s=' '.join(str(x) for x in (round(time.time()-t0,1),)+a); print(s,f
 class H(SimpleHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def translate_path(self,p):
-        r=unquote(p.split('?')[0].split('#')[0]).lstrip('/'); a=os.path.join(P,'web',r); return a if os.path.isfile(a) else next((w for w in (os.path.join('D:/Unity/Blocksail-wt/summit-many',r),) if os.path.isfile(w)),os.path.join(MAIN,r))
+        r=unquote(p.split('?')[0].split('#')[0]).lstrip('/'); a=os.path.join(P,'web',r); return a if os.path.isfile(a) else next((w for w in (os.path.join('D:/Unity/Blocksail',r),) if os.path.isfile(w)),os.path.join(MAIN,r))
     def log_message(self,*a): pass
     def do_GET(self):
         r=unquote(self.path.split('?')[0]).lstrip('/')
         if r=='world/hinstance_data.js':
-            h=open('D:/Unity/Blocksail-wt/summit-many/world/hinstance_data.js',encoding='utf-8').read(); N=int(os.environ['N'])
+            h=open('D:/Unity/Blocksail/world/hinstance_data.js',encoding='utf-8').read(); N=int(os.environ['N'])
             d=(h+";(()=>{const L=BSW.instanceData.campaigns,c=JSON.parse(JSON.stringify(L.find(x=>x.id==='baxemboy_zheng')));c.id='perf';delete c.ai;c.center={lon:119.85,lat:22.9};const N=%d,R=(h,s)=>Array.from({length:N},(_,i)=>({x:s*(150+120*Math.floor(i/10)),y:(i%%10-4.5)*110,h:h,kn:3}));const z=['niaochuan','shao','yunbing','haicang'],d=['graveland','hector','vink','kortenhoef'];c.blue=Array.from({length:N},(_,i)=>'blockyard_'+z[i%%4]);c.red=Array.from({length:N},(_,i)=>'blockyard_'+d[i%%4]);c.formation={blue:R(90,-1),red:R(270,1)};L.push(c)})();"%N).encode()
             self.send_response(200); self.send_header('Content-Type','text/javascript; charset=utf-8'); self.send_header('Content-Length',str(len(d))); self.end_headers(); self.wfile.write(d); return
         if r!='hglobe.html': return super().do_GET()
-        h=open('D:/Unity/Blocksail-wt/summit-many/hglobe.html',encoding='utf-8').read(); k='function simSet(J) {'; assert h.count(k)==1
+        h=open('D:/Unity/Blocksail/hglobe.html',encoding='utf-8').read(); k='function simSet(J) {'; assert h.count(k)==1
         d=h.replace(k,'window.__simSet=function(J){simSet(J)};window.__clouds=function(v){seaCloudsOff=!v};'+k).encode(); self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(d))); self.end_headers(); self.wfile.write(d)
     def do_POST(self):
         u=urlparse(self.path); b=self.rfile.read(int(self.headers.get('Content-Length') or 0))
