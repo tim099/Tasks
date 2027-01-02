@@ -13,8 +13,16 @@ if(!process.env.RAW){const put=(t,i,x,y,o)=>Object.assign(F[t][i],{x,y},o),cut=(
   put('blue',0,-650,-320,{h:170});cut('blue',0,1);put('blue',1,-790,-220,{h:165});put('blue',2,-570,-170,{h:170});
   put('blue',3,-870,-560,{h:125});cut('blue',3,1);put('blue',4,-1020,-600,{h:110});put('blue',5,-960,-440,{h:120});}
 const MOVE=JSON.parse(process.env.MOVE||'{}');for(const k in MOVE){const[t,i]=k.split(':');Object.assign(F[t][i],MOVE[k]);}
-const N=+(process.env.N??40),mix=['shao','zhanzuo','haicang','yunbing','shao','niaochuan','haicang','shao'],rnd=n=>{const v=Math.sin(n*127.1+3.7)*43758.5453;return v-Math.floor(v)},P=[];
-for(let n=0;P.length<N&&n<9000;n++){const x=Math.round(-2900-1900*rnd(n)),y=Math.round(-700+3000*rnd(n+.37));if(P.every(q=>Math.abs(q.x-x)>130||Math.abs(q.y-y)>90)&&[...F.blue].every(q=>Math.hypot(q.x-x,q.y-y)>300))P.push({x,y,h:Math.round(95+30*rnd(n+.7)),kn:0});}
+// 圍上去開砲的兩隊（Tim 2027-01-02「直接上圍上去開砲的船更多」）：赫克托南、北各八艘，跟它平行、側舷對著它
+const rk=['niaochuan','zhanzuo','niaochuan','zhanzuo','zhanzuo','niaochuan','zhanzuo','zhanzuo'],ring=[];
+for(const sd of [1,-1])for(let i=0;i<8;i++)ring.push([rk[i],-60-82*i,-668+sd*(215+(i%2)*14)]);
+const N=+(process.env.N??32),NEAR=24,mix=['shao','zhanzuo','haicang','yunbing','shao','niaochuan','haicang','shao'],rnd=n=>{const v=Math.sin(n*127.1+3.7)*43758.5453;return v-Math.floor(v)},P=[];
+// 外圈（Tim 2027-01-02「可以嘗試圍更多艘船?(背景版很多船都在遠方)」）：24 艘在 350–900 公尺、船頭朝赫克托；8 艘留在遠處
+const free=(x,y,a,b)=>P.every(q=>Math.hypot(q.x-x,q.y-y)>a)&&F.blue.every(q=>Math.hypot(q.x-x,q.y-y)>b)&&F.red.every(q=>Math.hypot(q.x-x,q.y-y)>260)&&ring.every(q=>Math.hypot(q[1]-x,q[2]-y)>b);
+for(let n=0;P.length<NEAR&&n<9000;n++){const a=rnd(n)*6.283,d=350+550*rnd(n+.37),x=Math.round(-450+d*Math.cos(a)),y=Math.round(-668+d*Math.sin(a));if(x<-60&&free(x,y,95,105))P.push({x,y,h:Math.round((Math.atan2(-450-x,-668-y)*57.3+360)%360),kn:0});}
+for(let n=0;P.length<N&&n<9000;n++){const x=Math.round(-2400-1700*rnd(n)),y=Math.round(-900+2400*rnd(n+.37));if(free(x,y,160,300))P.push({x,y,h:Math.round(95+30*rnd(n+.7)),kn:0});}
 P.forEach((p,i)=>{const s=6+i%4;p.squad=s;if(i<4)p.command={mode:'hold',heading:p.h,kn:0};c.blue.push('blockyard_'+mix[i%mix.length]);F.blue.push(p);c.ai.blue??={side:{},units:[]};c.ai.blue.units.push({});});
-const p=I.perspective(I.plan(c,rec),'watch');p.back=[12,12+P.length];
+const X0=c.blue.length;
+ring.forEach(([k,x,y],i)=>{const q={x,y,h:262,kn:4,squad:i<8?10:11};if(i%8===0)q.command={mode:'keep',heading:262,kn:4};c.blue.push('blockyard_'+k);F.blue.push(q);c.ai.blue.units.push({});});
+const p=I.perspective(I.plan(c,rec),'watch');p.back=[12,12+P.length];p.ring=[X0,X0+ring.length];
 fs.writeFileSync(__dirname+'/web/trailer/baxemboy.json',JSON.stringify(p));console.log('藍',p.blue.length,'紅',p.red.length,'story',p.story,'observe',p.observe,p.lon,p.lat);
