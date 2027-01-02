@@ -9,17 +9,17 @@ def log(*a): s=' '.join(str(x) for x in (round(time.time()-t0,1),)+a); print(s,f
 class H(SimpleHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def translate_path(self,p):
-        r=unquote(p.split('?')[0].split('#')[0]).lstrip('/'); a=os.path.join(P,'web',r); return a if os.path.isfile(a) else next((w for w in (os.path.join('D:/Unity/Blocksail',r),) if os.path.isfile(w)),os.path.join(MAIN,r))
+        r=unquote(p.split('?')[0].split('#')[0]).lstrip('/'); a=os.path.join(P,'web',r); return a if os.path.isfile(a) else next((w for w in (os.path.join('D:/Unity/Blocksail-wt/summit-near',r),) if os.path.isfile(w)),os.path.join(MAIN,r))
     def log_message(self,*a): pass
     def do_GET(self):
         r=unquote(self.path.split('?')[0]).lstrip('/')
         if r=='world/hsea.js':                                         # 只在錄影時：霧的濃淡、能見度、厚度由分鏡逐格給
-            h=open('D:/Unity/Blocksail/world/hsea.js',encoding='utf-8').read()
+            h=open('D:/Unity/Blocksail-wt/summit-near/world/hsea.js',encoding='utf-8').read()
             for x,y in (("fog:fog?1:0,ws:(storm","fog:p.fogAt??(fog?1:0),ws:(storm"),("C.fog += (fog - C.fog) * ef;","C.fog += (fog - C.fog) * (BSW.scenario&&BSW.scenario.p.fogAt!=null?1:ef);"),("SET.fogVis)), fogH","(BSW.scenario&&BSW.scenario.p.fogVis)||SET.fogVis)), fogH"),("Math.max(0.01, SET.fogThick), fw)","Math.max(0.01, (BSW.scenario&&BSW.scenario.p.fogThick)||SET.fogThick), fw)")):
                 assert h.count(x)==1,x; h=h.replace(x,y)
             d=h.encode(); self.send_response(200); self.send_header('Content-Type','text/javascript; charset=utf-8'); self.send_header('Content-Length',str(len(d))); self.end_headers(); self.wfile.write(d); return
         if r!='hglobe.html': return super().do_GET()
-        h=open('D:/Unity/Blocksail/hglobe.html',encoding='utf-8').read(); k='function simSet(J) {'; assert h.count(k)==1
+        h=open('D:/Unity/Blocksail-wt/summit-near/hglobe.html',encoding='utf-8').read(); k='function simSet(J) {'; assert h.count(k)==1
         d=h.replace(k,'window.__simSet=function(J){simSet(J)};window.__clouds=function(v){seaCloudsOff=!v};'+k).encode(); self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(d))); self.end_headers(); self.wfile.write(d)
     def do_POST(self):
         u=urlparse(self.path); b=self.rfile.read(int(self.headers.get('Content-Length') or 0))
