@@ -208,9 +208,19 @@
   /** 跟著船看它被打的那一舷：o ＝ 眼 [前, 外, 高]、看 [前, 高]；哪一舷看被挖掉的船板哪邊多（還沒中彈 ⇒ 鄭船那邊），一鏡裡不換 */
   function struck(s, e, a, first) { var h = s.T.red(0), H = s.ship(h); if (first || !s.side) { var c = s.ship(s.T.blue(0)).c, k = s.T.hit.reduce(function (a, x) { return a + (x.id === h ? (x.r > 0 ? x.n : -x.n) : 0); }, 0) || (c[0] - H.c[0]) * H.r[0] + (c[1] - H.c[1]) * H.r[1]; s.side = k > 0 ? 1 : -1; } return [s.pt(h, e[0], e[1] * s.side, e[2]), s.pt(h, a[0], 0, a[1])]; }
   function hitN(s, sec) { var h = s.T.red(0), t = s.T.b.seconds; return s.T.hit.filter(function (x) { return x.id === h && t - x.t < sec; }).length; }
+  // 挨打的鏡頭：停火 wait 秒讓左舷的鄭船全裝爆裂彈，同一瞬間齊射，第一顆重砲彈快打到（0.3–0.75 秒）才開鏡；之後照打。a → b：眼前、右、高，看的前、右、高
+  function volley(t0, t1, wait, a, b, o) {
+    o = o || {}; return shot(t0, t1, { log: ['hector'], warm: 300, max: 200, fin: o.fin, set: function (s, T) { T.hour(10); s.in = !!o.near; s.w.__near = o.near || null; T.q = []; T.fire(T.front, false); T.b.rows.forEach(function (r) { if (r.own) for (var i = 0; i < 80; i++) s.V.gun.ammoMask(r.f.id, i, 2); }); s.q0 = T.b.seconds; s.vol = 0; s.pb = null; },
+      until: function (s, T) { var h = T.red(0), H = s.ship(h), tb = T.b.seconds - s.q0, L0 = track(s, h); if (!s.vol && tb > wait) { var F = T.front.filter(function (i) { var c = s.ship(T.blue(i)).c, x = c[0] - H.c[0], y = c[1] - H.c[1]; return x * H.r[0] + y * H.r[1] < 0 && Math.hypot(x, y) < 560; }); s.vol = tb; T.fire(F, true); E.log('齊射 ' + F.length + ' 艘'); }
+        return !!s.vol && (tb > s.vol + 25 || L0.some(function (x) { return x.m >= 5 && willHit(s, x, h, true, true); })); },
+      cam: function (s, p) { var h = s.T.red(0), v = a.map(function (x, i) { return x + (b[i] - x) * p; }), t = s.T.b.seconds, sh = Math.min(0.14, s.T.hit.slice(-60).reduce(function (q, x) { var g = t - x.t; return q + (x.id === h && g >= 0 && g < 2 ? Math.exp(-g * 4) * 0.045 : 0); }, 0)), w = (s.ku || 0) * 47;   // sh：中彈的震
+        return [s.pt(h, v[0] + Math.sin(w) * sh, v[1], v[2] + Math.sin(w * 1.37) * sh), s.pt(h, v[3], v[4], v[5] + Math.cos(w * 1.1) * sh)]; } });
+  }
   S.attack = seg(52.5, battle(), [
-    shot(0, 9, { who: 'hector', a: [74, -48, 6, -14, 4, 12, 0, 3], b: [60, -40, 5, -14, 4, 12, 0, 3], log: ['hector'], fin: 0.5, warm: 15000, set: function (s, T) { T.hour(10); } }),
-    shot(9, 16, { log: ['hector'], warm: 2000, max: 120, until: function (s, T) { return T.near(400) >= 1; }, set: function () { }, cam: function (s, p, first) { return struck(s, [L(38, 28, p), 45, 6], [0, 9], first); } }),
+    // 開頭三鏡（Tim 2027-01-02「主要是少了炮的命中跟碎片飛散」）：都等齊射的爆裂彈快打到才開鏡
+    volley(0, 6, 13, [14, -15, 4.6, -1, -3, 4], [8, -11.5, 4.4, -2, -3, 3.8], { fin: 0.3, near: 0.5 }),
+    volley(6, 11, 7, [-1, 3.6, 6, 0.5, -4, 4.9], [-0.6, 2.8, 5.8, 1, -4, 4.8], { near: 0.3 }),
+    volley(11, 16, 7, [-19, -14.5, 5.6, 0, -3, 4], [-13, -11.5, 5, 2, -3, 3.8], { near: 0.5 }),
     shot(16, 22, { log: ['niaochuan'], warm: 1000, max: 150, until: function (s, T) { var t = T.b.seconds; var hc = s.ship(T.red(0)).c, ds = function (id) { var c = s.ship(id).c; return Math.hypot(c[0] - hc[0], c[1] - hc[1]); }; s.gun = T.front.map(function (i) { return T.blue(i); }).sort(function (a, b) { return ds(a) - ds(b); }).find(function (id) { return T.shots.filter(function (x) { return x.id === id && t - x.t < 9; }).length >= 3; }); return !!s.gun; }, set: function (s, T) { T.roll(10, 0.8); s.side = 0; s.js = 0; },
       cam: function (s, p, first) { var j = s.gun || s.T.blue(0), a = s.ship(j), H = s.ship(s.T.red(0)).c, x = H[0] - a.c[0], y = H[1] - a.c[1]; if (first || !s.js || s.jg !== j) s.jg = j, s.js = x * a.r[0] + y * a.r[1] > 0 ? 1 : -1; return [s.pt(j, L(-20, -10, p), -30 * s.js, 15), [a.c[0] + x * 0.3, a.c[1] + y * 0.3, 5]]; } }),
     chase(22, 24.3),
@@ -220,9 +230,24 @@
     shot(43.5, 52.5, { log: ['hector'], fout: 0.5, warm: 1000, max: 160, until: function (s, T) { return T.near(300) >= 4; }, set: function (s, T) { T.roll(12, 0.8); }, cam: function (s, p) { var h = s.T.red(0), a = L(2.5, 3.5, p), R = L(165, 125, p), c = s.ship(h).c; return [s.pt(h, Math.cos(a) * R, Math.sin(a) * R, L(62, 44, p)), [c[0], c[1], L(8, 10, p)]]; } })]);
   S.dbg = { balls: balls, track: track, willHit: willHit };
   // ── 第三段：鄭船貼上格拉弗蘭號船尾跳幫，被打退
+  // 站在格拉弗蘭甲板上的鏡頭：a → b（前、右、高；看的前、右、高）
+  function deck(t0, t1, a, b, until) {
+    return shot(t0, t1, { log: ['graveland'], warm: 300, max: 200, until: until, set: function (s, T) { T.hour(10.5); s.in = true; s.w.__near = 0.5; },
+      cam: function (s, p) { var h = s.T.red(1), v = a.map(function (x, i) { return x + (b[i] - x) * p; }); return [s.pt(h, v[0], v[1], v[2]), s.pt(h, v[3], v[4], v[5])]; } });
+  }
   S.board = seg(42, battle({ battle: 'baxemboy_board', cease: [3, 4, 5, 6, 7], stages: [
     { id: 'board', zh: '貼船跳幫', en: 'Boarders', when: { after: 1 }, acts: [{ do: 'order', side: 'red', squad: 1, mode: 'leave', heading: 262, kn: 2 }, { do: 'press', who: 'blue 3,4,5,6,7', target: 'red 1', at: 'stern', board: true, hold: 600 }] },
+    { id: 'back', zh: '打退', en: 'Beaten off', when: { after: 92 }, acts: [{ do: 'release', who: 'blue 3,4,5,6,7' }, { do: 'order', side: 'red', squad: 1, mode: 'leave', heading: 250, kn: 7 }] },
     { id: 'end', zh: '', en: '', when: { after: 1e9 }, acts: [] }] }), [
-    shot(0, 8, { who: 'graveland', a: [-70, 30, 9, 0, 4, 12, 0, 3], b: [-50, 30, 9, 0, 4, 12, 0, 3], warm: 15000, set: function (s, T) { T.hour(10.5); } })]);
+    // 一：三艘鄭船從船尾追上來
+    shot(0, 8, { who: 'graveland', a: [34, 62, 12, -18, 4, 7, 0, 3], b: [18, 58, 10, -16, 4, 7, 0, 3], warm: 4000, max: 200, until: function (s, T) { return T.b.seconds > 36; }, set: function (s, T) { T.hour(10.5); } }),
+    // 二：貼上右舷
+    deck(8, 15, [16, -4, 12, -12, 5, 6], [12, -2, 11, -12, 5, 6], function (s, T) { var c = s.ship(T.red(1)).c, q = s.ship(T.blue(3)).c; return Math.hypot(c[0] - q[0], c[1] - q[1]) < 27 || !!s.V.board.state(T.blue(3)); }),
+    // 三：後甲板混戰
+    deck(15, 24, [7, 1, 8.8, -12, 2, 7], [3, 1.4, 8.2, -12, 2, 6.8], function (s, T) { var z = s.V.board.state(T.blue(3)); return !!z && z.ph >= 2 && z.t > 11; }),
+    // 四：從鄭船那一側的甲板看過去
+    deck(24, 33, [3, 0, 6.2, -8, 6, 6], [0, 0.5, 6.4, -8, 6, 6], function (s, T) { return T.b.seconds > 78; }),
+    // 五：被打退，鬆鉤散開
+    shot(33, 42, { who: 'graveland', a: [44, -44, 10, -20, 0, 5, 0, 3], b: [36, -56, 14, -30, 0, 5, 0, 3], warm: 1000, max: 260, until: function (s, T) { var c = s.ship(T.red(1)).c, d = [3, 4, 6].map(function (i) { var q = s.ship(T.blue(i)).c; return Math.hypot(c[0] - q[0], c[1] - q[1]); }); if (T.b.seconds - (s.dl || 0) > 10) { s.dl = T.b.seconds; E.log('脫離 ' + d.map(Math.round).join(' ') + ' 戰鬥 ' + Math.round(s.dl)); } return T.b.seconds > 110 && Math.min.apply(null, d) > 42; }, set: function (s, T) { T.hour(10.5); } })]);
   G.PromoScenes = S;
 })(this);

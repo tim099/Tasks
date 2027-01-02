@@ -22,7 +22,7 @@
       if (B.hrig.lodOn !== false) bad.push('帆繩還會照遠近減步'); if (B.hrig.physErr) bad.push('帆的物理出錯：' + B.hrig.physErr); if (!(B.hship.cut.metres >= C.sea.metres)) bad.push('水面裁切的距離被改回去了'); if (B.hship.cut.limit !== C.sea.limit || B.hship.clipSlots !== 16) bad.push('倒影或折射的船數被改回去了');
       if (B.hrig.err) bad.push('繩帆載不起來：' + B.hrig.err);
       var see = R.filter(function (r) { return !ids || ids.indexOf(r.id) >= 0; }); see.forEach(function (r) { var l = r.lod || {}; if (l.freeze || l.m > 1) bad.push(r.type + ' 的帆被減步或凍住'); if (!(r.steps > 0)) bad.push(r.type + ' 的帆沒有在算'); });
-      if (ids && see.length < ids.length) bad.push((ids.length - see.length) + ' 艘的繩帆沒建起來（船檔跟遊戲版本對不上 ⇒ 帆是固定的低模）');
+      if (ids && see.length < ids.length) bad.push((ids.length - see.length) + ' 艘的繩帆沒建起來：' + ids.filter(function (i) { return !see.some(function (r) { return r.id === i; }); }).map(function (i) { var V = B.hsim && B.hsim.V || null, r = B.scenario && B.scenario.rows && B.scenario.rows().find(function (x) { return x.f.id === i; }); return i + ' ' + (r ? JSON.stringify({ t: r.s && r.s.type, sunk: r.sunk, dead: r.dead, left: r.left, state: r.state }) : '找不到') + (V ? ' ' + JSON.stringify(V.state(i)) : ''); }).join('；').slice(0, 300));
       return { bad: bad, say: '最高配置：精細船 ' + T.fine + '、粗糙 ' + T.coarse + '；帆在算的 ' + see.length + ' 艘（' + see.map(function (r) { return r.type.replace('blockyard_', '') + ' ' + r.steps + ' 步'; }).join('、') + '）' };
     }
   };
