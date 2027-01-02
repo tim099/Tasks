@@ -17,7 +17,7 @@
       if (whole) sc = whole;
       s.sc = sc; s.fin = null;
       s.el.voyageInstance = { scenario: sc, hint: function () { }, error: function (e) { s.err2 = e; E.log('⚠ 副本：' + (e && e.message || e)); }, finish: function (r) { s.fin = r; } };
-      return 'hglobe.html?' + new URLSearchParams(Object.assign({ instance: '1', ui: 'sail', play: '0', vox: '1', ship3d: d.blue[0] }, G.FilmCfg.url));
+      return 'hglobe.html?' + new URLSearchParams(Object.assign({ instance: '1', ui: 'sail', play: '0', vox: '1', ship3d: d.blue[0] }, whole ? { fixers: '0' } : {}, G.FilmCfg.url));
     },
     boot: function (s) {
       return E.until(function () { return s.w.document && s.w.document.head; }, 30000, s.id + ' 的 head').then(function () {
