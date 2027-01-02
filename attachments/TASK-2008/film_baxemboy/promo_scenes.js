@@ -33,9 +33,9 @@
   }
   /** 一鏡。o: set(s) 擺場、who、a/b 鏡頭起訖、warm 暖機 ms、ev(s,k) 事件、log 要記橫搖的船 */
   function shot(t0, t1, o) {
-    var cam = function (s, u, len, first) { if (s.T.tick) s.T.tick(); if (o.cam) { var P = o.cam(s, M.ease(u / len), first), e = P[0]; e[2] = Math.max(e[2], s.T.sea(e[0], e[1]) + 3); return s.look(e, P[1]); } s.grp = o.grp; var p = M.ease(u / len), b = o.b || o.a; view(s, o.who, o.a.map(function (x, i) { return L(x, b[i], p); }), first); };
+    var cam = function (s, u, len, first) { if (s.T.tick) s.T.tick(); if (o.cam) { var P = o.cam(s, M.ease(u / len), first), e = P[0]; if (!s.in) e[2] = Math.max(e[2], s.T.sea(e[0], e[1]) + 3); return s.look(e, P[1]); } s.grp = o.grp; var p = M.ease(u / len), b = o.b || o.a; view(s, o.who, o.a.map(function (x, i) { return L(x, b[i], p); }), first); };
     return { src: 'a', t0: t0, t1: t1, fin: o.fin || 0, fout: o.fout || 0, vol: o.vol,
-      prep: async function (s) { await s.ready(); s.speed(1); E.slow = 1; o.set(s, s.T); s.f = s.ez = null; s.did = {}; for (var i = 0, t0 = s.T.clock(), t = 0, n = (o.warm || 7000) / 1000; t < n || (o.until && t < (o.max || 300) && !o.until(s, s.T)); i++) { if (o.until && i % 300 === 299) E.log('等戰況 ' + Math.round(t) + ' 秒 ' + (s.T.say ? s.T.say() : '')); if (o.pre) o.pre(s, s.T, t); cam(s, 0, 1, i < 2); await s.wait(33); t = s.T.clock() - t0; } s.sec = -1; var k = G.FilmCfg.check(s.w, Object.keys(s.T.hold).map(Number)); E.log(k.say); if (k.bad.length) { E.log('ERR 沒到最高配置：' + k.bad.join('；')); throw new Error('沒到最高配置：' + k.bad.join('；')); } },
+      prep: async function (s) { await s.ready(); s.speed(1); E.slow = 1; s.in = false; s.w.__near = null; s.T.gain = 1; o.set(s, s.T); s.f = s.ez = null; s.did = {}; for (var i = 0, t0 = s.T.clock(), t = 0, n = (o.warm || 7000) / 1000; t < n || (o.until && t < (o.max || 300) && !o.until(s, s.T)); i++) { if (o.until && i % 300 === 299) E.log('等戰況 ' + Math.round(t) + ' 秒 ' + (s.T.say ? s.T.say() : '')); if (o.pre) o.pre(s, s.T, t); cam(s, 0, 1, i < 2); await s.wait(33); t = s.T.clock() - t0; } s.sec = -1; var k = G.FilmCfg.check(s.w, Object.keys(s.T.hold).map(Number)); E.log(k.say); if (k.bad.length) { E.log('ERR 沒到最高配置：' + k.bad.join('；')); throw new Error('沒到最高配置：' + k.bad.join('；')); } },
       run: function (s, k) { s.ku = k.u; if (k.u < 0.02 && s.T.say && s.said !== t0) { s.said = t0; E.log('開鏡 ' + s.T.say()); } cam(s, k.u, k.len); if (o.ev) o.ev(s, k); var q = Math.floor(k.u); if (q !== s.sec) { s.sec = q; E.log(k.t.toFixed(1) + (s.T.rg ? ' 瘋 ' + (s.T.rg[0] - s.T.clock()).toFixed(1) + 's 高 ' + s.T.sea(s.T.rg[1], s.T.rg[2]).toFixed(1) : '') + ' 浪 ' + s.B0.hseaMap.Hs.toFixed(1) + ' ' + (o.log || [o.who]).filter(Boolean).map(function (w) { return w + ':' + s.T.at(typeof w === 'string' ? s.T.id(w) : w); }).join(' ') + (function () { var h = s.B0.hwake, x = s.B0.hsfx && s.B0.hsfx.state() || {}; return ' ｜砸 ' + (h.stat.slam || 0) + ' 聲 ' + (x.n && x.n.slam || 0) + ' ' + x.ac + ' ' + x.bus + ' ' + (x.err || ''); })()); } } };
   }
   function once(at, fn) { return function (s, T, t) { if (t >= at && !s.did[at]) { s.did[at] = 1; fn(s, T); } }; }
@@ -126,8 +126,10 @@
     T.fire(T.front.concat([6, 7, 8]), false);
     // 1661 年的艦砲多半打實心鐵球；爆裂彈畫面好（Tim 2027-01-02）⇒ 混著：荷船全實心，鄭船每 T.mix 門一門爆裂彈
     T.mix = 3; b.rows.forEach(function (r) { for (var i = 0; i < 80; i++) s.V.gun.ammoMask(r.f.id, i, r.own && i % T.mix === 1 ? 2 : 1); });
+    if (o && o.stages) { b.story.s = Object.assign({}, b.story.s, { stages: o.stages }); b.story.index = -1; b.story.since = b.seconds; } else
     // 鄭船靠到兩百公尺上下側舷對射（遠了砲彈從上面掉下來，打不進船身），再圍上去
-    T.range = function (m) { T.front.forEach(function (i) { s.V.ai.set(T.blue(i), { range: m }); }); }; T.range(170); b.story.s.stages[0].when.near.within = 200;
+    b.story.s.stages[0].when.near.within = 200;
+    T.range = function (m) { T.front.forEach(function (i) { s.V.ai.set(T.blue(i), { range: m }); }); }; T.range(170); if (o && o.cease) T.fire(o.cease, false);
     T.hit = []; T.dug = function () { var h = T.red(0); return T.hit.reduce(function (a, x) { return a + (x.id === h ? x.n : 0); }, 0); };
     // 輪番齊射：n 艘、每 gap 秒一艘開火、打完那一輪就停（全部一起放著打，赫克托半分鐘就炸碎）；下一次從還沒輪到的接著輪
     T.q = []; T.ri = 0; T.dist = function (id) { var h = s.ship(T.red(0)).c, c = s.ship(id).c; return Math.hypot(c[0] - h[0], c[1] - h[1]); };
@@ -158,9 +160,9 @@
       if (!best) return false; b.v = [0, 1, 2].map(function (i) { return (b.p[i] - best.p[i]) / g; }); return true; });
   }
   /** 這一發會不會打中 h 的船身：照拋物線走到船的中線面旁 5 m ⇒ 前後在 ±15 m、高 1–7 m；回 [幾秒後, 落點] */
-  function willHit(s, b, h) {
-    var H = s.ship(h), dx = b.p[0] - H.c[0], dy = b.p[1] - H.c[1], r = dx * H.r[0] + dy * H.r[1], vr = b.v[0] * H.r[0] + b.v[1] * H.r[1], t = (Math.sign(r) * 5 - r) / vr; if (!(t > 0.45 && t < 1.15)) return null;
-    var P = [b.p[0] + b.v[0] * t, b.p[1] + b.v[1] * t, b.p[2] + b.v[2] * t - 4.9 * t * t], f = (P[0] - H.c[0]) * H.f[0] + (P[1] - H.c[1]) * H.f[1]; return Math.abs(f) < 15 && P[2] > 0.5 && P[2] < 6 ? [t, P] : null;
+  function willHit(s, b, h, wide, near) {
+    var H = s.ship(h), dx = b.p[0] - H.c[0], dy = b.p[1] - H.c[1], r = dx * H.r[0] + dy * H.r[1], vr = b.v[0] * H.r[0] + b.v[1] * H.r[1], t = (Math.sign(r) * 5 - r) / vr; if (!(near ? t > 0.3 && t < 0.75 : t > 0.9 && t < 1.8)) return null;
+    var P = [b.p[0] + b.v[0] * t, b.p[1] + b.v[1] * t, b.p[2] + b.v[2] * t - 4.9 * t * t], f = (P[0] - H.c[0]) * H.f[0] + (P[1] - H.c[1]) * H.f[1]; f -= (H.q.u || 0) * t; return b.k === 1 && r < 0 && (near ? Math.abs(f) < 15 && P[2] > -0.5 && P[2] < 6 : f > -5 && f < 8 && P[2] > 0.9 && P[2] < 3.4) ? [t, P] : null;
   }
   /** 畫面上的砲彈：追的那一顆畫在補出來的位置 */
   function follow(s) {
@@ -170,14 +172,18 @@
         if (bi >= 0 && bi * 8 < B.length) { var la = (s.sc.lat + s.pf[1] / 111195) * D, lo = (s.sc.lon + s.pf[0] / (111195 * Math.cos(s.sc.lat * D))) * D, R = 6371008.8 + s.pf[2]; B[bi * 8] = R * Math.cos(la) * Math.cos(lo); B[bi * 8 + 1] = R * Math.cos(la) * Math.sin(lo); B[bi * 8 + 2] = R * Math.sin(la); } }
       return b0.call(fx, B); };
   }
-  /** 追砲彈：等鄭船最大的砲打出一發會中的 ⇒ 時間停住；開鏡後慢動作跟著它飛，命中後留在破洞前面 */
-  function chase(t0, t1) {
-    return shot(t0, t1, { log: ['hector'], warm: 300, max: 240, set: function (s, T) { follow(s); s.ball = s.ck = s.pb = s.hitAt = null; s.big = Math.max.apply(null, [0].concat(T.hit.filter(function (x) { return x.id === T.red(0) && T.dug(); }).map(function (x) { return x.m; }))); E.log('最大砲 ' + s.big.toFixed(2)); T.q = []; T.roll(40, 1.5); },
+  /** 追砲彈：等鄭船最大的砲打出一發會中的 ⇒ 時間停住；開鏡後跟著它飛，命中後留在破洞前面 */
+  function chase(t0, t1, inside) {
+    return shot(t0, t1, { log: ['hector'], warm: 300, max: 240, set: function (s, T) { follow(s); s.ball = s.ck = s.pb = s.hitAt = null; s.vol = false; s.big = 7.2 * (+(G.location.search.match(/shotk=([\d.]+)/) || [0, 1.5])[1]); T.hour(10); { T.b.rows.forEach(function (r) { if (r.own) for (var i = 0; i < 80; i++) s.V.gun.ammoMask(r.f.id, i, 2); }); s.q0 = T.b.seconds; s.vol = false; } E.log('最大砲 ' + s.big.toFixed(2)); T.q = []; T.all = function () { var H = s.ship(T.red(0)); return T.front.filter(function (i) { var c = s.ship(T.blue(i)).c, x = c[0] - H.c[0], y = c[1] - H.c[1], q = x * H.r[0] + y * H.r[1]; return q < 0 && Math.hypot(x, y) < (inside ? 750 : 520); }); }; },
       until: function (s, T) {
-        var h = T.red(0), F = T.front.map(function (i) { return s.ship(T.blue(i)).c; }), L0 = track(s, h).filter(function (b) { return F.some(function (c) { return Math.hypot(c[0] - b.p[0], c[1] - b.p[1]) < 110; }); });
-        var w = L0.map(function (b) { return [b, willHit(s, b, h)]; }).filter(function (q) { return q[1] && q[0].m >= s.big * 0.75; }).sort(function (a, b) { return (b[0].k === 1) - (a[0].k === 1) || b[0].m - a[0].m; })[0];
-        if (!w) return false; T.q.forEach(function (x) { if (!x.on) x.t = 1e9; }); T.q = T.q.filter(function (x) { return x.on; }); s.ball = w[0]; s.aim = w[1][1]; s.tof = w[1][0]; s.hitAt = null; s.lastT = s.pb.t; s.speed(0); E.log('追砲彈 重 ' + w[0].m.toFixed(1) + ' kg 種類 ' + w[0].k + ' 速度 ' + Math.hypot(w[0].v[0], w[0].v[1], w[0].v[2]).toFixed(0) + ' 幾秒後到 ' + w[1][0].toFixed(2)); return true; },
-      ev: function (s, k) { s.speed(1); E.slow = s.hitAt == null ? Math.min(0.5, s.tof / 4.5) : k.u - s.hitAt < 2.6 ? 0.07 : k.u - s.hitAt < 4 ? 0.25 : 0.6; },
+        // 艙內：先停火 14 秒讓左舷的砲都裝好（全換爆裂彈），再同一瞬間一起打；挑好彈之後等它快到了才開鏡
+        { var tb = T.b.seconds - s.q0; if (tb > 14 && !s.vol) { s.vol = true; var L = T.all(); T.fire(L, true); E.log('齊射 ' + L.length + ' 艘'); } if (s.vol && tb > 40) { s.vol = false; s.q0 = T.b.seconds - 2; T.fire(T.front, false); }
+          }
+        if (!s.vol) return false;                                          // 只認齊射的彈（開場零星的不算）
+        var h = T.red(0), F = T.front.map(function (i) { return s.ship(T.blue(i)).c; }), L0 = track(s, h).filter(function (b) { return inside || F.some(function (c) { return Math.hypot(c[0] - b.p[0], c[1] - b.p[1]) < 110; }); });
+        var w = L0.map(function (b) { return [b, willHit(s, b, h, !inside, inside)]; }).filter(function (q) { return q[1] && q[0].m >= s.big * (inside ? 0.3 : 0.5); }).sort(function (a, b) { return a[1][0] - b[1][0]; })[0];
+        if (!w) return false; T.q.forEach(function (x) { if (!x.on) x.t = 1e9; }); T.q = T.q.filter(function (x) { return x.on; }); s.ball = w[0]; s.aim = w[1][1]; s.tof = w[1][0]; s.hitAt = null; s.lastT = s.g0 = s.pb.t; (function () { var H = s.ship(h), x = s.aim[0] - H.c[0], y = s.aim[1] - H.c[1]; s.al = [x * H.f[0] + y * H.f[1] - (H.q.u || 0) * s.tof, x * H.r[0] + y * H.r[1], s.aim[2]]; })(); s.speed(0); E.log((inside ? '艙內等彈' : '追砲彈') + ' 重 ' + w[0].m.toFixed(1) + ' kg 種類 ' + w[0].k + ' 速度 ' + Math.hypot(w[0].v[0], w[0].v[1], w[0].v[2]).toFixed(0) + ' 幾秒後到 ' + w[1][0].toFixed(2)); return true; },
+      ev: function (s) { s.speed(1); },                                   // 正常速度（Tim 2027-01-02「希望不要慢動作(破綻有點大)」）；要放慢 ⇒ 這裡設 E.slow
       cam: function (s, p, first) {
         var b = s.ball, h0, t = s.V.gun.info().t, n = null, d = 1e9; if (!b) return [s.pt(s.T.red(0), 0, 40, 8), s.ship(s.T.red(0)).c.slice(0, 2).concat(4)];
         // 引擎一步一步走（慢動作時好幾格影片才一步）⇒ 兩步中間照速度補；補出來的位置鏡頭跟畫面共用（follow）
@@ -186,27 +192,37 @@
         if (s.hitAt == null) {
           var g = t - s.lastT;
           if (g > 0.0005) { var q = [0, 1, 2].map(function (i) { return b.p[i] + b.v[i] * g; }); balls(s).forEach(function (x) { var e = Math.hypot(x.p[0] - q[0], x.p[1] - q[1], x.p[2] - q[2]); if (Math.abs(x.m - b.m) < 0.01 && e < d) { d = e; n = x; } });
-            if (n && d < 3 + 70 * g) { n.v = [0, 1, 2].map(function (i) { return (n.p[i] - b.p[i]) / g; }); s.ball = b = n; s.lastT = t; s.tg = Math.max(s.tg, t); var ta = s.tg - t; s.off = [0, 1, 2].map(function (i) { return s.pf[i] - (b.p[i] + b.v[i] * ta); }); }
+            if (n && d < 3 + 70 * g) { var was = [0, 1, 2].map(function (i) { return b.p[i] + b.v[i] * (Math.max(s.tg, t) - s.lastT) + s.off[i]; }); n.v = [0, 1, 2].map(function (i) { return (n.p[i] - b.p[i]) / g; }); s.ball = b = n; s.lastT = t; s.tg = Math.max(s.tg, t); var ta = s.tg - t; s.off = [0, 1, 2].map(function (i) { return was[i] - (b.p[i] + b.v[i] * ta); }); }
             else { var H = s.ship(h), sb = Math.sign((b.p[0] - H.c[0]) * H.r[0] + (b.p[1] - H.c[1]) * H.r[1]) || 1, hx = s.T.hit.filter(function (x) { return x.id === h && x.r * sb > 0 && Math.abs(x.m - b.m) < 0.01; }).pop(), rl = function (p) { var x = p[0] - H.c[0], y = p[1] - H.c[1]; return [x * H.f[0] + y * H.f[1], x * H.r[0] + y * H.r[1], p[2]]; }; s.hp = hx && s.T.b.seconds - hx.t < 0.5 ? [hx.f, hx.r, hx.u] : rl(s.pf); s.hitAt = s.ku || 0; s.e0 = s.eNow; E.log('跟丟時 g ' + g.toFixed(3) + ' 最近 ' + d.toFixed(1) + ' 命中 ' + JSON.stringify(s.hp.map(Math.round)) + ' 挖 ' + (hx && hx.n) + ' 第 ' + s.hitAt.toFixed(1) + ' 秒'); } }
           var tt = s.tg - s.lastT; s.pf = [0, 1, 2].map(function (i) { return b.p[i] + b.v[i] * tt + s.off[i]; });
         }
         var V = Math.hypot(b.v[0], b.v[1]), f = [b.v[0] / V, b.v[1] / V], e, a;
-        if (s.hitAt == null) { var c = s.pf; e = [c[0] - f[0] * 5.5 - f[1] * 1.1, c[1] - f[1] * 5.5 + f[0] * 1.1, c[2] + 1]; a = [c[0] + f[0] * 20, c[1] + f[1] * 20, c[2] - 0.6]; }
-        else { var j = s.T.red(0), sd = Math.sign(s.hp[1]) || 1, u = M.ease(Math.min(1, ((s.ku || 0) - s.hitAt) / 2.5)), g1 = s.pt(j, s.hp[0] + 6, sd * 15, 0), e1 = [g1[0], g1[1], s.hp[2] + 2.2]; a = s.pt(j, s.hp[0], s.hp[1], 0); a = [a[0], a[1], s.hp[2]]; var ua = M.ease(Math.min(1, ((s.ku || 0) - s.hitAt) / 0.8)); a = [0, 1, 2].map(function (i) { return s.a0[i] + (a[i] - s.a0[i]) * ua; }); e = [0, 1, 2].map(function (i) { return s.e0[i] + (e1[i] - s.e0[i]) * u; }); }
+        if (s.hitAt == null) { var c = s.pf; s.w.__near = 0.5; e = [c[0] - f[0] * 7.5 - f[1] * 1.3, c[1] - f[1] * 7.5 + f[0] * 1.3, c[2] + 1.1]; a = [c[0] + f[0] * 20, c[1] + f[1] * 20, c[2] - 0.6]; }
+        else { var j = s.T.red(0), sd = Math.sign(s.hp[1]) || 1, u = M.ease(Math.min(1, ((s.ku || 0) - s.hitAt) / 1.4)), g1 = s.pt(j, s.hp[0] + 6, sd * 15, 0), e1 = [g1[0], g1[1], s.hp[2] + 2.2]; a = s.pt(j, s.hp[0], s.hp[1], 0); a = [a[0], a[1], s.hp[2]]; var ua = M.ease(Math.min(1, ((s.ku || 0) - s.hitAt) / 0.5)); a = [0, 1, 2].map(function (i) { return s.a0[i] + (a[i] - s.a0[i]) * ua; }); e = [0, 1, 2].map(function (i) { return s.e0[i] + (e1[i] - s.e0[i]) * u; }); }
+        // 命中前 0.25 秒切進砲甲板：站在另一舷、斜前方，看著要被打穿的那一片船板
+        if (!s.in && inside) { s.in = true; s.w.__near = 0.25; s.T.gain = 1.35; s.ki = s.ku || 0; }
+        if (s.in) { s.w.__near = 0.25; var sdA = Math.sign(s.al[1]) || 1, sf = s.al[0] > 0 ? -1 : 1, sh = Math.min(0.16, s.T.hit.slice(-60).reduce(function (q, x) { var g = s.T.b.seconds - x.t; return q + (x.id === h && g >= 0 && g < 2 ? Math.exp(-g * 4) * 0.05 : 0); }, 0)), w = (s.ku || 0) * 47;   // sh：命中那一下的震
+          e = s.pt(h, 1.2 + Math.sin(w) * sh, 0.8, 2.4 + Math.sin(w * 1.37) * sh); a = s.pt(h, 1.2, -4, 2 + Math.cos(w * 1.1) * sh); }
         s.eNow = e; if (s.hitAt == null) s.a0 = a; return [e, a]; } });
   }
   /** 跟著船看它被打的那一舷：o ＝ 眼 [前, 外, 高]、看 [前, 高]；哪一舷看被挖掉的船板哪邊多（還沒中彈 ⇒ 鄭船那邊），一鏡裡不換 */
   function struck(s, e, a, first) { var h = s.T.red(0), H = s.ship(h); if (first || !s.side) { var c = s.ship(s.T.blue(0)).c, k = s.T.hit.reduce(function (a, x) { return a + (x.id === h ? (x.r > 0 ? x.n : -x.n) : 0); }, 0) || (c[0] - H.c[0]) * H.r[0] + (c[1] - H.c[1]) * H.r[1]; s.side = k > 0 ? 1 : -1; } return [s.pt(h, e[0], e[1] * s.side, e[2]), s.pt(h, a[0], 0, a[1])]; }
   function hitN(s, sec) { var h = s.T.red(0), t = s.T.b.seconds; return s.T.hit.filter(function (x) { return x.id === h && t - x.t < sec; }).length; }
-  S.attack = seg(56, battle(), [
+  S.attack = seg(52.5, battle(), [
     shot(0, 9, { who: 'hector', a: [74, -48, 6, -14, 4, 12, 0, 3], b: [60, -40, 5, -14, 4, 12, 0, 3], log: ['hector'], fin: 0.5, warm: 15000, set: function (s, T) { T.hour(10); } }),
     shot(9, 16, { log: ['hector'], warm: 2000, max: 120, until: function (s, T) { return T.near(400) >= 1; }, set: function () { }, cam: function (s, p, first) { return struck(s, [L(38, 28, p), 45, 6], [0, 9], first); } }),
     shot(16, 22, { log: ['niaochuan'], warm: 1000, max: 150, until: function (s, T) { var t = T.b.seconds; var hc = s.ship(T.red(0)).c, ds = function (id) { var c = s.ship(id).c; return Math.hypot(c[0] - hc[0], c[1] - hc[1]); }; s.gun = T.front.map(function (i) { return T.blue(i); }).sort(function (a, b) { return ds(a) - ds(b); }).find(function (id) { return T.shots.filter(function (x) { return x.id === id && t - x.t < 9; }).length >= 3; }); return !!s.gun; }, set: function (s, T) { T.roll(10, 0.8); s.side = 0; s.js = 0; },
       cam: function (s, p, first) { var j = s.gun || s.T.blue(0), a = s.ship(j), H = s.ship(s.T.red(0)).c, x = H[0] - a.c[0], y = H[1] - a.c[1]; if (first || !s.js || s.jg !== j) s.jg = j, s.js = x * a.r[0] + y * a.r[1] > 0 ? 1 : -1; return [s.pt(j, L(-20, -10, p), -30 * s.js, 15), [a.c[0] + x * 0.3, a.c[1] + y * 0.3, 5]]; } }),
-    chase(22, 32),
-    shot(32, 41, { log: ['hector'], warm: 1000, max: 120, until: function (s, T) { return hitN(s, 4) >= 4 && T.dug() > 5000; }, set: function (s, T) { s.side = 0; T.roll(16, 0.7); }, cam: function (s, p, first) { return struck(s, [L(26, 12, p), L(34, 27, p), 6], [L(2, 0, p), 5], first); } }),
-    shot(41, 47, { log: ['hector'], warm: 2000, max: 200, until: function (s, T) { return T.near(260) >= 3; }, set: function (s, T) { s.gun = T.front.map(function (i) { return T.blue(i); }).sort(function (a, c) { return T.dist(a) - T.dist(c); })[0]; T.roll(8, 0.8); }, cam: function (s, p, first) { return line(s, s.ship(s.gun).c, s.ship(s.T.red(0)).c, L(54, 50, p), -15, L(13, 12, p), 0, 10, first); } }),
-    shot(47, 56, { log: ['hector'], fout: 0.5, warm: 1000, max: 160, until: function (s, T) { return T.near(300) >= 4; }, set: function (s, T) { T.roll(12, 0.8); }, cam: function (s, p) { var h = s.T.red(0), a = L(2.5, 3.5, p), R = L(165, 125, p), c = s.ship(h).c; return [s.pt(h, Math.cos(a) * R, Math.sin(a) * R, L(62, 44, p)), [c[0], c[1], L(8, 10, p)]]; } })]);
+    chase(22, 24.3),
+    chase(24.3, 28.5, true),
+    shot(28.5, 37.5, { log: ['hector'], warm: 1000, max: 120, until: function (s, T) { return hitN(s, 4) >= 4 && T.dug() > 5000; }, set: function (s, T) { s.side = 0; T.roll(16, 0.7); }, cam: function (s, p, first) { return struck(s, [L(26, 12, p), L(34, 27, p), 6], [L(2, 0, p), 5], first); } }),
+    shot(37.5, 43.5, { log: ['hector'], warm: 2000, max: 200, until: function (s, T) { return T.near(260) >= 3; }, set: function (s, T) { s.gun = T.front.map(function (i) { return T.blue(i); }).sort(function (a, c) { return T.dist(a) - T.dist(c); })[0]; T.roll(8, 0.8); }, cam: function (s, p, first) { return line(s, s.ship(s.gun).c, s.ship(s.T.red(0)).c, L(54, 50, p), -15, L(13, 12, p), 0, 10, first); } }),
+    shot(43.5, 52.5, { log: ['hector'], fout: 0.5, warm: 1000, max: 160, until: function (s, T) { return T.near(300) >= 4; }, set: function (s, T) { T.roll(12, 0.8); }, cam: function (s, p) { var h = s.T.red(0), a = L(2.5, 3.5, p), R = L(165, 125, p), c = s.ship(h).c; return [s.pt(h, Math.cos(a) * R, Math.sin(a) * R, L(62, 44, p)), [c[0], c[1], L(8, 10, p)]]; } })]);
   S.dbg = { balls: balls, track: track, willHit: willHit };
+  // ── 第三段：鄭船貼上格拉弗蘭號船尾跳幫，被打退
+  S.board = seg(42, battle({ battle: 'baxemboy_board', cease: [3, 4, 5, 6, 7], stages: [
+    { id: 'board', zh: '貼船跳幫', en: 'Boarders', when: { after: 1 }, acts: [{ do: 'order', side: 'red', squad: 1, mode: 'leave', heading: 262, kn: 2 }, { do: 'press', who: 'blue 3,4,5,6,7', target: 'red 1', at: 'stern', board: true, hold: 600 }] },
+    { id: 'end', zh: '', en: '', when: { after: 1e9 }, acts: [] }] }), [
+    shot(0, 8, { who: 'graveland', a: [-70, 30, 9, 0, 4, 12, 0, 3], b: [-50, 30, 9, 0, 4, 12, 0, 3], warm: 15000, set: function (s, T) { T.hour(10.5); } })]);
   G.PromoScenes = S;
 })(this);

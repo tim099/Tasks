@@ -21,11 +21,15 @@ class H(SimpleHTTPRequestHandler):
             for x,y in (("fog:fog?1:0,ws:(storm","fog:p.fogAt??(fog?1:0),ws:(storm"),("C.fog += (fog - C.fog) * ef;","C.fog += (fog - C.fog) * (BSW.scenario&&BSW.scenario.p.fogAt!=null?1:ef);"),("SET.fogVis)), fogH","(BSW.scenario&&BSW.scenario.p.fogVis)||SET.fogVis)), fogH"),("Math.max(0.01, SET.fogThick), fw)","Math.max(0.01, (BSW.scenario&&BSW.scenario.p.fogThick)||SET.fogThick), fw)")):
                 assert h.count(x)==1,x; h=h.replace(x,y)
             d=h.encode(); self.send_response(200); self.send_header('Content-Type','text/javascript; charset=utf-8'); self.send_header('Content-Length',str(len(d))); self.end_headers(); self.wfile.write(d); return
+        if r=='world/hcrew.js':                                        # 只在錄影時：艙內鏡頭（__near 0.25）不畫中彈閃紅
+            h=open(BASE+'/world/hcrew.js',encoding='utf-8').read(); x='var flash = Math.max('; assert h.count(x)==1
+            d=h.replace(x,'if (window.__near === 0.25 && s === 0 && px * px + py * py + pz * pz < 4.4) continue; var flash = window.__near ? 0 : Math.max(').encode(); self.send_response(200); self.send_header('Content-Type','text/javascript; charset=utf-8'); self.send_header('Content-Length',str(len(d))); self.end_headers(); self.wfile.write(d); return
         if r=='world/hgun.js':                                         # 只在錄影時：彈孔放大 HOLE 倍、彈重 SHOT 倍（小砲在遠處咬不進船板），戰損在畫面上看得出來（兩邊的砲都一樣）
             h=open(BASE+'/world/hgun.js',encoding='utf-8').read(); x='+GS.hole || 1, GS.big'; w='+GS.shot || 10.9, RELOAD'; assert h.count(x)==1 and h.count(w)==1; h=h.replace(w,'(+GS.shot || 10.9) * '+(os.environ.get('SHOT') or '4')+', RELOAD')
             d=h.replace(x,'(+GS.hole || 1) * '+(os.environ.get('HOLE') or '1.8')+', GS.big').encode(); self.send_response(200); self.send_header('Content-Type','text/javascript; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(d))); self.end_headers(); self.wfile.write(d); return
         if r!='hglobe.html': return super().do_GET()
         h=open(BASE+'/hglobe.html',encoding='utf-8').read(); k='function simSet(J) {'; assert h.count(k)==1
+        h=h.replace('var near = Math.max(5, Math.min(cam.dist, ','var near = window.__near || Math.max(5, Math.min(cam.dist, '); assert h.count('window.__near ||')==2; q='var lift = eyeLift(eye, ex, probe);'; assert h.count(q)==1; h=h.replace(q,'var lift = window.__near ? null : eyeLift(eye, ex, probe);')   # 艙內鏡頭：近裁切、抬高都放開
         d=h.replace(k,'window.__simSet=function(J){simSet(J)};window.__clouds=function(v){seaCloudsOff=!v};'+k).encode(); self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(d))); self.end_headers(); self.wfile.write(d)
     def do_POST(self):
         u=urlparse(self.path); b=self.rfile.read(int(self.headers.get('Content-Length') or 0))
